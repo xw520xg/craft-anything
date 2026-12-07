@@ -1,0 +1,176 @@
+{
+  "share_url": "https://b23.tv/UZXSbgi",
+  "resolved_url": "https://www.bilibili.com/opus/1152590555922825271?plat_id=5&share_from=article&share_medium=android_i&share_plat=android&share_session_id=9cf4a0b1-b63e-41c0-a126-23e3db2d7a85&share_source=COPY&share_tag=s_i&timestamp=1796643237&unique_k=UZXSbgi",
+  "kind": "opus",
+  "bvid_or_id": "1152590555922825271",
+  "method": "playwright:ok (52 network urls)",
+  "image_count": 14,
+  "images": [
+    {
+      "index": 1,
+      "ok": true,
+      "file": "原片_01.png",
+      "bytes": 18274,
+      "sha256": "8f58faf656e41f9c56e47784e8553458791c4f6aa41123970011f35613eea9e2",
+      "used_url": "https://i0.hdslb.com/bfs/article/02db465212d3c374a43c60fa2625cc1caeaab796.png",
+      "source": "https://i0.hdslb.com/bfs/article/02db465212d3c374a43c60fa2625cc1caeaab796.png"
+    },
+    {
+      "index": 2,
+      "ok": true,
+      "file": "原片_02.png",
+      "bytes": 647028,
+      "sha256": "06c1b8ee18262041d643ba54aa71ffe9e8a339548e4a5312cc3f89231925800c",
+      "used_url": "https://i0.hdslb.com/bfs/new_dyn/94aabdfd0da65404e1817f666479b308290750052.png",
+      "source": "https://i0.hdslb.com/bfs/new_dyn/94aabdfd0da65404e1817f666479b308290750052.png"
+    },
+    {
+      "index": 3,
+      "ok": true,
+      "file": "原片_03.jpg",
+      "bytes": 717897,
+      "sha256": "bedc8d9b305c6210883f7d5b4b1d4a7746c67ebc1ce20ae235c123e8035a0dd6",
+      "used_url": "https://i0.hdslb.com/bfs/new_dyn/ca1c002fe09a8ed6dce023aa9f5e3586290750052.jpg",
+      "source": "https://i0.hdslb.com/bfs/new_dyn/ca1c002fe09a8ed6dce023aa9f5e3586290750052.jpg"
+    },
+    {
+      "index": 4,
+      "ok": true,
+      "file": "原片_04.jpg",
+      "bytes": 580568,
+      "sha256": "be9927861a53de2b0b9d7e2f5b76fc2408bddca09f99e6f40dbe41ada9e5b301",
+      "used_url": "https://i0.hdslb.com/bfs/new_dyn/f9fd3120d1bf9ba5ed52190406bee673290750052.jpg",
+      "source": "https://i0.hdslb.com/bfs/new_dyn/f9fd3120d1bf9ba5ed52190406bee673290750052.jpg"
+    },
+    {
+      "index": 5,
+      "ok": true,
+      "file": "原片_05.jpg",
+      "bytes": 1993852,
+      "sha256": "2d9b71277a01c2e3ae115d25cd0a49bb38e807b6bf810d5ea0f96b55e1d5b3ad",
+      "used_url": "https://i0.hdslb.com/bfs/new_dyn/8f63752a43dc7ece4da1b281037a3676290750052.jpg",
+      "source": "https://i0.hdslb.com/bfs/new_dyn/8f63752a43dc7ece4da1b281037a3676290750052.jpg"
+    },
+    {
+      "index": 6,
+      "ok": true,
+      "file": "原片_06.jpg",
+      "bytes": 1897893,
+      "sha256": "74062e0d7742f99b18e62b7a3228e1e7fe7fe5e5688a3c1dc7a13d639cd1784a",
+      "used_url": "https://i0.hdslb.com/bfs/new_dyn/4b99722243b2147019eadb34352ac7fa290750052.jpg",
+      "source": "https://i0.hdslb.com/bfs/new_dyn/4b99722243b2147019eadb34352ac7fa290750052.jpg"
+    },
+    {
+      "index": 7,
+      "ok": true,
+      "file": "原片_07.png",
+      "bytes": 9754,
+      "sha256": "d9bf4aa75e937386b14fa70a7cf417122f84f9651a62673c364a28624eba554c",
+      "used_url": "https://i0.hdslb.com/bfs/banner/b991839ff8bc8210580b4b878db36f2bef6e287d.png",
+      "source": "https://i0.hdslb.com/bfs/banner/b991839ff8bc8210580b4b878db36f2bef6e287d.png"
+    },
+    {
+      "index": 8,
+      "ok": true,
+      "file": "原片_08.jpg",
+      "bytes": 3719,
+      "sha256": "824be2d5b27ae6c2b8c2b4b63545a187e38ce6cab33bdb56d65b2d04485c03bb",
+      "used_url": "https://i0.hdslb.com/bfs/seed/jinkela/short/webui/avatar/img/res-local6.jpeg",
+      "source": "https://i0.hdslb.com/bfs/seed/jinkela/short/webui/avatar/img/res-local6.jpeg"
+    },
+    {
+      "index": 9,
+      "ok": true,
+      "file": "原片_09.jpg",
+      "bytes": 2590231,
+      "sha256": "3464fc30de9dc17a0d22af257c09644faf342d1c5de8b3c43b0bb26205d8f773",
+      "used_url": "https://i0.hdslb.com/bfs/new_dyn/dc244a90271cb4d4eeb862ee674d88cb290750052.jpg",
+      "source": "https://i0.hdslb.com/bfs/new_dyn/dc244a90271cb4d4eeb862ee674d88cb290750052.jpg"
+    },
+    {
+      "index": 10,
+      "ok": true,
+      "file": "原片_10.jpg",
+      "bytes": 2995272,
+      "sha256": "9da3b139ebe9de61a7542f87ddd4a5095024e0e242c556f71bbb8102ebbb6916",
+      "used_url": "https://i0.hdslb.com/bfs/new_dyn/10dacd05ab6204e7bcd4ce3c2bd3865e290750052.jpg",
+      "source": "https://i0.hdslb.com/bfs/new_dyn/10dacd05ab6204e7bcd4ce3c2bd3865e290750052.jpg"
+    },
+    {
+      "index": 11,
+      "ok": true,
+      "file": "原片_11.jpg",
+      "bytes": 773210,
+      "sha256": "6ef11cd45b260712a9ff527b4bceae0bd2415fa7f5da8f587a8798301856be8a",
+      "used_url": "https://i0.hdslb.com/bfs/new_dyn/b3e81bd540708a41a7fc9745dcb972c6290750052.jpg",
+      "source": "https://i0.hdslb.com/bfs/new_dyn/b3e81bd540708a41a7fc9745dcb972c6290750052.jpg"
+    },
+    {
+      "index": 12,
+      "ok": true,
+      "file": "原片_12.jpg",
+      "bytes": 584420,
+      "sha256": "19d4daf2b0774407c3e1c5e0012d6b88cdaefd0fa3c211eb6fba6738c7d780f9",
+      "used_url": "https://i0.hdslb.com/bfs/new_dyn/9afd83be958b8495062547642dc1c9f0290750052.jpg",
+      "source": "https://i0.hdslb.com/bfs/new_dyn/9afd83be958b8495062547642dc1c9f0290750052.jpg"
+    },
+    {
+      "index": 13,
+      "ok": true,
+      "file": "原片_13.jpg",
+      "bytes": 2557405,
+      "sha256": "3f510aee884a76d3748e7d1878c77e6fa816e51eb623d4f0302ecb75e5639ad6",
+      "used_url": "https://i0.hdslb.com/bfs/new_dyn/11efba507767bc43712a60ab3f029824290750052.jpg",
+      "source": "https://i0.hdslb.com/bfs/new_dyn/11efba507767bc43712a60ab3f029824290750052.jpg"
+    },
+    {
+      "index": 14,
+      "ok": true,
+      "file": "原片_14.png",
+      "bytes": 1608,
+      "sha256": "c20167e5d1e23140667b2120eb20c429b568298e79ab46075941b37452594ace",
+      "used_url": "https://i0.hdslb.com/bfs/seed/jinkela/short/webui/avatar/img/res-local1.png",
+      "source": "https://i0.hdslb.com/bfs/seed/jinkela/short/webui/avatar/img/res-local1.png"
+    }
+  ],
+  "log": [
+    "share_url=https://b23.tv/UZXSbgi",
+    "resolved=https://www.bilibili.com/opus/1152590555922825271?plat_id=5&share_from=article&share_medium=android_i&share_plat=android&share_session_id=9cf4a0b1-b63e-41c0-a126-23e3db2d7a85&share_source=COPY&share_tag=s_i&timestamp=1796643237&unique_k=UZXSbgi kind=opus id=1152590555922825271",
+    "chain=[\"https://b23.tv/UZXSbgi\", \"https://www.bilibili.com/opus/1152590555922825271?plat_id=5&share_from=article&share_medium=android_i&share_plat=android&share_session_id=9cf4a0b1-b63e-41c0-a126-23e3db2d7a85&share_source=COPY&share_tag=s_i&timestamp=1796643237&unique_k=UZXSbgi\"]",
+    "page https://www.bilibili.com/opus/1152590555922825271 -> code=200 bytes=59858",
+    "  pictures in html: 0",
+    "page https://www.bilibili.com/opus/1152590555922825271?plat_id=5&share_from=article&share_medium=android_i&share_plat=android&share_session_id=9cf4a0b1-b63e-41c0-a126-23e3db2d7a85&share_source=COPY&share_tag=s_i&timestamp=1796643237&unique_k=UZXSbgi -> code=200 bytes=59858",
+    "  pictures in html: 0",
+    "html route thin (0) -> browser fallback",
+    "browser: ok (52 network urls) -> 14",
+    "picture objects=14",
+    "[01] https://i0.hdslb.com/bfs/article/02db465212d3c374a43c60fa2625cc1caeaab796.png",
+    "    saved 原片_01.png (18274 bytes)",
+    "[02] https://i0.hdslb.com/bfs/new_dyn/94aabdfd0da65404e1817f666479b308290750052.png",
+    "    saved 原片_02.png (647028 bytes)",
+    "[03] https://i0.hdslb.com/bfs/new_dyn/ca1c002fe09a8ed6dce023aa9f5e3586290750052.jpg",
+    "    saved 原片_03.jpg (717897 bytes)",
+    "[04] https://i0.hdslb.com/bfs/new_dyn/f9fd3120d1bf9ba5ed52190406bee673290750052.jpg",
+    "    saved 原片_04.jpg (580568 bytes)",
+    "[05] https://i0.hdslb.com/bfs/new_dyn/8f63752a43dc7ece4da1b281037a3676290750052.jpg",
+    "    saved 原片_05.jpg (1993852 bytes)",
+    "[06] https://i0.hdslb.com/bfs/new_dyn/4b99722243b2147019eadb34352ac7fa290750052.jpg",
+    "    saved 原片_06.jpg (1897893 bytes)",
+    "[07] https://i0.hdslb.com/bfs/banner/b991839ff8bc8210580b4b878db36f2bef6e287d.png",
+    "    saved 原片_07.png (9754 bytes)",
+    "[08] https://i0.hdslb.com/bfs/seed/jinkela/short/webui/avatar/img/res-local6.jpeg",
+    "    saved 原片_08.jpg (3719 bytes)",
+    "[09] https://i0.hdslb.com/bfs/new_dyn/dc244a90271cb4d4eeb862ee674d88cb290750052.jpg",
+    "    saved 原片_09.jpg (2590231 bytes)",
+    "[10] https://i0.hdslb.com/bfs/new_dyn/10dacd05ab6204e7bcd4ce3c2bd3865e290750052.jpg",
+    "    saved 原片_10.jpg (2995272 bytes)",
+    "[11] https://i0.hdslb.com/bfs/new_dyn/b3e81bd540708a41a7fc9745dcb972c6290750052.jpg",
+    "    saved 原片_11.jpg (773210 bytes)",
+    "[12] https://i0.hdslb.com/bfs/new_dyn/9afd83be958b8495062547642dc1c9f0290750052.jpg",
+    "    saved 原片_12.jpg (584420 bytes)",
+    "[13] https://i0.hdslb.com/bfs/new_dyn/11efba507767bc43712a60ab3f029824290750052.jpg",
+    "    saved 原片_13.jpg (2557405 bytes)",
+    "[14] https://i0.hdslb.com/bfs/seed/jinkela/short/webui/avatar/img/res-local1.png",
+    "    saved 原片_14.png (1608 bytes)"
+  ]
+}
