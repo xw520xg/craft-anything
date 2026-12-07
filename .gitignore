@@ -16,3 +16,6 @@ corpus/
 *.pfx
 *.key
 .claude/settings.local.json
+
+# 情侣头像批次产物（大图，不入库）
+couple-avatars-batch1/
