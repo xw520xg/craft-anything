@@ -1,26 +1,35 @@
 name: Fetch YouTube Video Original
 
-# Fetches the ORIGINAL video of a YouTube link on a GitHub Actions runner,
-# whose egress reaches youtube.com without restriction, then cuts evenly
-# spaced key frames with ffmpeg. The video, the frames and a diagnostic
-# manifest are committed back to the triggering branch.
+# Cuts evenly spaced key frames out of a video that is already in the repo with
+# ffmpeg, then commits the frames plus a diagnostic manifest back to the branch.
 #
-# Trigger: push touching youtube-trigger.json, or workflow_dispatch.
+# This workflow does NOT download from youtube.com. Direct YouTube fetching from
+# CI is blocked ("Sign in to confirm you're not a bot", and region-specific
+# "Video unavailable"), so the supported path is the one in
+# docs/youtube-replica-method.md: gdown the MP4 the uploader links in the video
+# description, then run ffmpeg on it.
+#
+# Trigger: workflow_dispatch only, on purpose.
 
 on:
-  push:
-    paths:
-      - 'youtube-trigger.json'
+  # Manual only. Automated runs are disabled on purpose:
+  #   - youtube.com answers GitHub-hosted runner IPs with "Sign in to confirm
+  #     you're not a bot", and some runner regions additionally get
+  #     "Video unavailable".
+  #   - yt-dlp therefore cannot fetch this video from CI.
+  # The working method is documented in docs/youtube-replica-method.md:
+  # download the MP4 the uploader links in the video description with gdown,
+  # then cut key frames with ffmpeg.
   workflow_dispatch:
     inputs:
       video_url:
-        description: 'YouTube watch URL'
+        description: 'YouTube watch URL (reference only; see docs for the real fetch path)'
         required: true
         default: 'https://m.youtube.com/watch?v=9OHzW1ZPZnM'
       out_dir:
-        description: 'Output directory for the video and frames'
+        description: 'Output directory for frames'
         required: false
-        default: 'youtube/replica-9OHzW1ZPZnM-第二队/originals'
+        default: 'youtube/replica-9OHzW1ZPZnM/originals'
       frames:
         description: 'How many key frames to cut'
         required: false

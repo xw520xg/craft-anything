@@ -167,3 +167,14 @@ the devlog is a local scratch record; anything others need goes in the PR, `docs
 Own target dir (`CARGO_TARGET_DIR=target/agent-<name>`), own files. Shared files (`engine/src/tools/mod.rs`,
 `engine/src/lib.rs`, workspace `Cargo.toml`) get small surgical edits; re-read right before editing. Write manifests
 atomically (temp file outside `crates/`, then `mv`). If someone else's edit breaks the build, wait and retry.
+
+## YouTube replicas
+
+Do not fetch from youtube.com in CI. GitHub-hosted runner IPs are refused with
+`Sign in to confirm you're not a bot`, and some runner regions get
+`Video unavailable`; yt-dlp workarounds (cookies, PO tokens, other clients) only
+move the problem. `docs/youtube-replica-method.md` records the path that works:
+take the MP4 the uploader links in the description with `gdown`, cut key frames
+with ffmpeg, then replicate. `.github/workflows/fetch-youtube-original.yml` is
+manual-only for that reason. When several agents run the same task, keep the
+Drive folder names apart with a team suffix (e.g. `-第二队-`).
