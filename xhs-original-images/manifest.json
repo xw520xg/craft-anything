@@ -162,32 +162,62 @@
       "mode": "stealth",
       "ua": "googlebot-smartphone",
       "target": "https://www.xiaohongshu.com/item/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
-      "final_url": "https://www.xiaohongshu.com/item/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
+      "final_url": "https://www.xiaohongshu.com/explore/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo%3D",
       "feed_responses": [
         {
           "url": "https://edith.xiaohongshu.com/api/growth/schubert/share/generate_code",
           "status": 200,
-          "body_head": "{\"code\":0,\"success\":true,\"msg\":\"成功\",\"data\":{\"shareCode\":\"😆 m7xUVtyZ7X 😆 CA4943\"}}\n"
-        },
-        {
-          "url": "https://edith.xiaohongshu.com/api/sns/web/v1/zones",
-          "status": 200,
-          "body_head": "{\"data\":{\"hot\":[\"中国大陆\",\"美国\",\"中国香港\",\"日本\",\"中国台湾\",\"澳大利亚\",\"加拿大\",\"英国\",\"韩国\",\"新加坡\",\"法国\",\"德国\"],\"data\":[{\"abbreviation\":\"AF\",\"code\":93,\"name_mapping\":{\"CN\":\"阿富汗\",\"FR\":\"Afghanistan\",\"US\":\"Afghanistan\",\"ES\":\"Afganistán\",\"TW\":\"阿富汗\",\"RU\":\"Афганистан\",\"JP\":\"アフガニスタン\",\"KR\":\"아프가니스탄\"}},{\"name_mapping\":{\"JP\":\"アルバニア\",\"KR\":\"알바니아\",\"CN\":\"阿尔巴尼亚\",\"FR\":\"Albanie\",\"US\":\"Albania\",\"ES\":\"Albania\",\"TW\":\"阿爾巴尼亞\",\"RU\":\"Албания\"},\"abbreviation\":\"AL\",\"code\":355},{\"name_mapping\":{\"RU\":\"Алжир\",\"JP\":\"アルジェリア\",\"KR\":\"알제리\",\"CN\":\"阿尔及利亚\",\"FR\":\"Algérie\",\"US\":\"Algeria\",\"ES\":\"Argelia\",\"TW\":\"阿爾及利亞\"},\"abbreviation\":\"DZ\",\"code\":213},{\"abbreviat"
-        },
-        {
-          "url": "https://edith.xiaohongshu.com/api/growth/schubert/h5/city_pull",
-          "status": 200,
-          "body_head": "{\"success\":true,\"msg\":\"成功\",\"data\":{\"videoPlayLaunchApp\":false,\"imageSwipeLaunchApp\":false,\"scrollBottomLaunchApp\":false,\"buttonBreath\":false,\"extraInfo\":{\"city_level\":\"-1\"},\"ulinkLaunchApp\":false,\"autoLaunchApp\":false},\"code\":0}\n"
-        },
-        {
-          "url": "https://edith.xiaohongshu.com/api/sns/web/racing_report",
-          "status": 200,
-          "body_head": "{\"success\":true,\"msg\":\"成功\",\"code\":0}\n"
+          "body_head": "{\"data\":{\"shareCode\":\"😆 5JXDXp8Vt5J 😆 CA4483\"},\"code\":0,\"success\":true,\"msg\":\"成功\"}\n"
         },
         {
           "url": "https://edith.xiaohongshu.com/api/sns/h5/v1/homefeed?page_no=1&page_size=10&category=recommend",
           "status": 200,
-          "body_head": "{\"code\":0,\"success\":true,\"msg\":\"成功\",\"data\":[{\"type\":\"normal\",\"title\":\"公司楼下爱回收出包也太顺了！\",\"user\":{\"nickname\":\"就爱吃碳水\",\"user_id\":\"6a3790010000000010001002\",\"avatar_url\":\"https://sns-avatar-qc.xhscdn.com/avatar/1040g2jo322ldtf837a505qhni00k0402gkkhaco?imageView2/2/w/80/format/jpg\"},\"images_list\":[{\"fileid\":\"5c937ad5-2a2b-f5f3-12ae-b06d8b6a9aa0\",\"url\":\"https://sns-webpic.xhscdn.com/5c937ad5-2a2b-f5f3-12ae-b06d8b6a9aa0?imageView2/2/w/540/format/jpg\",\"width\":1170,\"height\":2312}],\"xsec_token\":\"AB-DNPJBG2utm1UBE8EhLYvGNgUMn8b4LzUbJ6ihfANRE=\",\"id\":\"6b15070a0000000013006fc8\"},{\"id\":\"6b0fa83d000000002c01970e"
+          "body_head": "{\"code\":0,\"success\":true,\"msg\":\"成功\",\"data\":[{\"user\":{\"nickname\":\"就爱吃碳水\",\"user_id\":\"6a3790010000000010001002\",\"avatar_url\":\"https://sns-avatar-qc.xhscdn.com/avatar/1040g2jo322ldtf837a505qhni00k0402gkkhaco?imageView2/2/w/80/format/jpg\"},\"images_list\":[{\"fileid\":\"5c937ad5-2a2b-f5f3-12ae-b06d8b6a9aa0\",\"url\":\"https://sns-webpic.xhscdn.com/5c937ad5-2a2b-f5f3-12ae-b06d8b6a9aa0?imageView2/2/w/540/format/jpg\",\"width\":1170,\"height\":2312}],\"xsec_token\":\"AB-DNPJBG2utm1UBE8EhLYvGNgUMn8b4LzUbJ6ihfANRE=\",\"id\":\"6b15070a0000000013006fc8\",\"type\":\"normal\",\"title\":\"公司楼下爱回收出包也太顺了！\"},{\"title\":\"在家也能做的科学实验，安全省心娃爱学!\","
+        },
+        {
+          "url": "https://edith.xiaohongshu.com/api/sns/web/v1/zones",
+          "status": 200,
+          "body_head": "{\"code\":0,\"success\":true,\"msg\":\"成功\",\"data\":{\"hot\":[\"中国大陆\",\"美国\",\"中国香港\",\"日本\",\"中国台湾\",\"澳大利亚\",\"加拿大\",\"英国\",\"韩国\",\"新加坡\",\"法国\",\"德国\"],\"data\":[{\"name_mapping\":{\"US\":\"Afghanistan\",\"ES\":\"Afganistán\",\"TW\":\"阿富汗\",\"RU\":\"Афганистан\",\"JP\":\"アフガニスタン\",\"KR\":\"아프가니스탄\",\"CN\":\"阿富汗\",\"FR\":\"Afghanistan\"},\"abbreviation\":\"AF\",\"code\":93},{\"abbreviation\":\"AL\",\"code\":355,\"name_mapping\":{\"RU\":\"Албания\",\"JP\":\"アルバニア\",\"KR\":\"알바니아\",\"CN\":\"阿尔巴尼亚\",\"FR\":\"Albanie\",\"US\":\"Albania\",\"ES\":\"Albania\",\"TW\":\"阿爾巴尼亞\"}},{\"abbreviation\":\"DZ\",\"code\":213,\"name_mapping\":{\"FR\":\"Algérie\",\"US\":\"Algeria\",\"ES\":\"Argelia\",\"TW\":\"阿爾及利亞\",\"RU\":\"Алжир\",\"JP\":\"アルジェリア\",\"K"
+        },
+        {
+          "url": "https://edith.xiaohongshu.com/api/growth/schubert/h5/city_pull",
+          "status": 200,
+          "body_head": "{\"code\":0,\"success\":true,\"msg\":\"成功\",\"data\":{\"extraInfo\":{\"city_level\":\"-1\"},\"ulinkLaunchApp\":false,\"autoLaunchApp\":false,\"videoPlayLaunchApp\":false,\"imageSwipeLaunchApp\":false,\"scrollBottomLaunchApp\":false,\"buttonBreath\":false}}\n"
+        },
+        {
+          "url": "https://edith.xiaohongshu.com/api/sns/web/racing_report",
+          "status": 200,
+          "body_head": "{\"code\":0,\"success\":true,\"msg\":\"成功\"}\n"
+        },
+        {
+          "url": "https://edith.xiaohongshu.com/api/growth/onboarding/build_dp",
+          "status": 200,
+          "body_head": "{\"code\":0,\"success\":true,\"msg\":\"成功\",\"data\":{\"schemaVersion\":1,\"identityInfo\":{\"platform\":\"Android\",\"share_red_id\":\"unknown\",\"web_id\":\"634dd6c42bb8d7d4da31a9a7b3fdd9ac\",\"browser\":\"chrome\",\"launch_from\":\"h5_note_detail\"},\"dpId\":\"dp1_5BgCWqV9G41lQOFEH-GAuJUuVmgR\",\"deeplink\":\"xhsdiscover://item/6af41c6b000000002b03d43f?ignoreEngage=true&source=ugwaitou&dispatch_id=dp1_5BgCWqV9G41lQOFEH-GAuJUuVmgR&ugNeedLogin=false\",\"dpJumpType\":1,\"bizDomain\":\"SHARE\",\"sceneCode\":\"SHARE_H5\"}}\n"
+        },
+        {
+          "url": "https://edith.xiaohongshu.com/api/sns/h5/v1/comment/page?note_id=6af41c6b000000002b03d43f&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo%3D&xsec_source=app_share",
+          "status": 461,
+          "body_head": "{\"code\":0,\"success\":true,\"data\":{},\"msg\":\"\"}"
+        },
+        {
+          "url": "https://edith.xiaohongshu.com/api/sns/h5/v1/feed",
+          "status": 461,
+          "body_head": "{\"code\":0,\"success\":true,\"data\":{},\"msg\":\"\"}"
+        },
+        {
+          "url": "https://edith.xiaohongshu.com/api/redcaptcha/v2/getconfig",
+          "status": 200,
+          "body_head": ""
+        },
+        {
+          "url": "https://edith.xiaohongshu.com/api/redcaptcha/v2/getconfig",
+          "status": 200,
+          "body_head": ""
+        },
+        {
+          "url": "https://edith.xiaohongshu.com/api/sns/web/v1/zones",
+          "status": 200,
+          "body_head": "{\"msg\":\"成功\",\"data\":{\"hot\":[\"中国大陆\",\"美国\",\"中国香港\",\"日本\",\"中国台湾\",\"澳大利亚\",\"加拿大\",\"英国\",\"韩国\",\"新加坡\",\"法国\",\"德国\"],\"data\":[{\"name_mapping\":{\"FR\":\"Afghanistan\",\"US\":\"Afghanistan\",\"ES\":\"Afganistán\",\"TW\":\"阿富汗\",\"RU\":\"Афганистан\",\"JP\":\"アフガニスタン\",\"KR\":\"아프가니스탄\",\"CN\":\"阿富汗\"},\"abbreviation\":\"AF\",\"code\":93},{\"name_mapping\":{\"FR\":\"Albanie\",\"US\":\"Albania\",\"ES\":\"Albania\",\"TW\":\"阿爾巴尼亞\",\"RU\":\"Албания\",\"JP\":\"アルバニア\",\"KR\":\"알바니아\",\"CN\":\"阿尔巴尼亚\"},\"abbreviation\":\"AL\",\"code\":355},{\"name_mapping\":{\"CN\":\"阿尔及利亚\",\"FR\":\"Algérie\",\"US\":\"Algeria\",\"ES\":\"Argelia\",\"TW\":\"阿爾及利亞\",\"RU\":\"Алжир\",\"JP\":\"アルジェリア\",\"KR\":\"알제리\"},\"abbreviation\":\"DZ\",\"code\":213},"
         }
       ],
       "img_responses": [
@@ -197,48 +227,93 @@
         "200 https://www.xiaohongshu.com/item/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
         "200 https://fe-static.xhscdn.com/formula-static/ranchi/public/css/allStyle.3757a26.css",
         "200 https://fe-static.xhscdn.com/formula-static/ranchi/public/js/runtime.764221d.js",
-        "200 https://fe-static.xhscdn.com/formula-static/ranchi/public/js/vendor.10c8ced.js",
         "200 https://fe-static.xhscdn.com/formula-static/ranchi/public/js/main.51784dc.js",
-        "200 https://ci.xiaohongshu.com/209f8cef-ad50-4299-8e5f-500fc0210353?sign=33b86b6d6dfc2cc55c06cbb48e9c3e09&t=7c245f00&aegis=000",
+        "200 https://fe-static.xhscdn.com/formula-static/ranchi/public/js/vendor.10c8ced.js",
         "200 https://picasso-static.xiaohongshu.com/fe-platform/24ab2e64bdbb79f1fee32dbe5bd35a17f3a53d9d.png?imageView2/1/format/jpg&nativeImg=true",
+        "200 https://ci.xiaohongshu.com/209f8cef-ad50-4299-8e5f-500fc0210353?sign=33b86b6d6dfc2cc55c06cbb48e9c3e09&t=7c245f00&aegis=000",
         "200 https://fe-static.xhscdn.com/formula-static/ranchi/public/js/3616.0de23ec.chunk.js",
         "200 https://fe-static.xhscdn.com/formula-static/ranchi/public/js/8860.34be1cc.chunk.js",
         "200 https://fe-static.xhscdn.com/formula-static/ranchi/public/js/5242.ab07b0f.chunk.js",
-        "200 https://fe-static.xhscdn.com/formula-static/ranchi/public/js/6038.b30b0d7.chunk.js",
-        "200 https://fe-static.xhscdn.com/formula-static/ranchi/public/js/1298.127d2e7.chunk.js",
         "200 https://fe-static.xhscdn.com/formula-static/ranchi/public/js/8987.3f95c54.chunk.js",
         "200 https://fe-static.xhscdn.com/formula-static/ranchi/public/js/574.b256897.chunk.js",
+        "200 https://fe-static.xhscdn.com/formula-static/ranchi/public/js/6038.b30b0d7.chunk.js",
+        "200 https://fe-static.xhscdn.com/formula-static/ranchi/public/js/1298.127d2e7.chunk.js",
         "200 https://fe-video-qc.xhscdn.com/fe-platform-file/104101b831udegmhb2q06chlqrg9000000000018ckkuf4.js",
         "206 https://fe-video-qc.xhscdn.com/fe-platform/8a2a0f74a2ea349486a2e2377f35d43497b8692d.mp4",
         "206 https://fe-video-qc.xhscdn.com/fe-platform/8a2a0f74a2ea349486a2e2377f35d43497b8692d.mp4",
         "200 https://t2.xiaohongshu.com/api/v2/collect",
-        "206 https://fe-video-qc.xhscdn.com/fe-platform/8a2a0f74a2ea349486a2e2377f35d43497b8692d.mp4",
         "200 https://as.xiaohongshu.com/api/sec/v1/scripting",
         "200 https://as.xiaohongshu.com/api/p/pj",
-        "200 https://apm-fe.xiaohongshu.com/api/data",
+        "200 https://edith.xiaohongshu.com/api/growth/schubert/share/generate_code",
+        "200 https://edith.xiaohongshu.com/api/sns/h5/v1/homefeed?page_no=1&page_size=10&category=recommend",
         "200 https://as.xiaohongshu.com/api/sec/v1/sbtsource",
         "200 https://fe-static.xhscdn.com/as/v1/3e44/public/bf7d4e32677698655a5cadc581fd09b3.js",
         "200 https://fe-static.xhscdn.com/as/v1/f218/a15/public/04b29480233f4def5c875875b6bdc3b1.js",
         "200 https://fe-static.xhscdn.com/as/v2/fp/c4a1036f72a59a66faa6f3db3ef2377c.js",
-        "200 https://apm-fe.xiaohongshu.com/api/data",
-        "200 https://as.xiaohongshu.com/api/sec/v1/scripting",
-        "200 https://edith.xiaohongshu.com/api/sns/web/v1/zones",
-        "200 https://edith.xiaohongshu.com/api/growth/schubert/share/generate_code",
-        "200 https://edith.xiaohongshu.com/api/growth/schubert/h5/city_pull",
-        "200 https://edith.xiaohongshu.com/api/sns/web/racing_report",
-        "200 https://edith.xiaohongshu.com/api/sns/h5/v1/homefeed?page_no=1&page_size=10&category=recommend",
-        "200 https://miniprogram.xiaohongshu.com/collect/pv",
         "200 https://sns-avatar-qc.xhscdn.com/avatar/1040g2jo30tvothpj4q605n4ehj5kg8rm9cdnv60?imageView2/2/w/40/format/webp&imageView2/2/w/80/format/jpg&",
         "200 https://sns-avatar-qc.xhscdn.com/avatar/1040g2jo322ldtf837a505qhni00k0402gkkhaco?imageView2/2/w/40/format/webp&imageView2/2/w/80/format/jpg&",
         "200 https://sns-webpic.xhscdn.com/5c937ad5-2a2b-f5f3-12ae-b06d8b6a9aa0?imageView2/1/w/360/h/480/format/webp&imageView2/2/w/540/format/jpg&native",
+        "200 https://sns-webpic.xhscdn.com/e023b81c-0469-59ee-99ce-caaf189b7922?imageView2/1/w/360/h/480/format/webp&imageView2/2/w/540/format/jpg&native",
+        "200 https://edith.xiaohongshu.com/api/sns/web/v1/zones",
         "200 https://sns-webpic.xhscdn.com/a9f6a7c6-2d4d-6edb-73c3-bea457154962?imageView2/1/w/360/h/480/format/webp&imageView2/2/w/540/format/jpg&native",
         "200 https://sns-webpic.xhscdn.com/5c5d44d0-b4ec-c6e9-fd6d-36d6f5f7c57b?imageView2/1/w/360/h/480/format/webp&imageView2/2/w/540/format/jpg&native",
-        "200 https://sns-webpic.xhscdn.com/e023b81c-0469-59ee-99ce-caaf189b7922?imageView2/1/w/360/h/480/format/webp&imageView2/2/w/540/format/jpg&native",
+        "200 https://edith.xiaohongshu.com/api/growth/schubert/h5/city_pull",
+        "200 https://edith.xiaohongshu.com/api/sns/web/racing_report",
+        "200 https://miniprogram.xiaohongshu.com/collect/pv",
+        "200 https://as.xiaohongshu.com/api/sec/v1/scripting",
+        "200 https://apm-fe.xiaohongshu.com/api/data",
+        "200 https://apm-fe.xiaohongshu.com/api/data",
+        "200 https://apm-fe.xiaohongshu.com/api/data",
+        "200 https://as.xiaohongshu.com/api/sec/v1/shield/webprofile",
+        "200 https://apm-fe.xiaohongshu.com/api/data",
+        "200 https://as.xiaohongshu.com/api/sec/v1/shield/webprofile",
+        "200 https://fe-static.xhscdn.com/formula-static/ranchi/public/js/1488.cd1bfd5.chunk.js",
+        "200 https://fe-static.xhscdn.com/formula-static/ranchi/public/js/2169.e53787a.chunk.js",
+        "200 https://fe-static.xhscdn.com/formula-static/ranchi/public/js/9029.9373aa2.chunk.js",
+        "200 https://fe-static.xhscdn.com/formula-static/ranchi/public/js/7344.69907c1.chunk.js",
+        "200 https://fe-static.xhscdn.com/formula-static/ranchi/public/js/8703.43b7163.chunk.js",
+        "200 https://fe-static.xhscdn.com/formula-static/ranchi/public/js/3665.2c5cccb.chunk.js",
+        "200 https://fe-static.xhscdn.com/formula-static/ranchi/public/js/7317.0c8e4c6.chunk.js",
+        "200 https://fe-static.xhscdn.com/formula-static/ranchi/public/js/2836.f259fdc.chunk.js",
+        "200 https://fe-static.xhscdn.com/formula-static/ranchi/public/js/5532.5139dc5.chunk.js",
+        "200 https://fe-static.xhscdn.com/formula-static/ranchi/public/js/7548.94e659e.chunk.js",
+        "200 https://t2.xiaohongshu.com/api/v2/collect",
+        "200 https://edith.xiaohongshu.com/api/growth/onboarding/build_dp",
+        "200 https://apm-fe.xiaohongshu.com/api/data",
+        "461 https://edith.xiaohongshu.com/api/sns/h5/v1/comment/page?note_id=6af41c6b000000002b03d43f&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJR",
+        "200 https://t2.xiaohongshu.com/api/v2/collect",
+        "461 https://edith.xiaohongshu.com/api/sns/h5/v1/feed",
+        "200 https://edith.xiaohongshu.com/api/redcaptcha/v2/getconfig",
+        "200 https://edith.xiaohongshu.com/api/redcaptcha/v2/getconfig",
+        "200 https://fe-static.xhscdn.com/formula-static/redcaptcha/captcha/ac21a95cfa8a840452f3064739b04382.js",
+        "200 https://apm-fe.xiaohongshu.com/api/data",
+        "200 https://apm-fe.xiaohongshu.com/api/data",
+        "200 https://apm-fe.xiaohongshu.com/api/data",
+        "200 https://www.xiaohongshu.com/login?redirectPath=https%3A%2F%2Fwww.xiaohongshu.com%2Fdiscovery%2Fitem%2F6af41c6b000000002b03d43f%3Fxsec_source",
+        "200 https://fe-static.xhscdn.com/formula-static/yamcha/public/css/allStyle.d387d12.css",
+        "200 https://fe-static.xhscdn.com/formula-static/yamcha/public/js/runtime.5c0b931.js",
+        "200 https://fe-static.xhscdn.com/formula-static/yamcha/public/js/main.d3ea5c3.js",
+        "200 https://fe-static.xhscdn.com/formula-static/yamcha/public/js/vendor.3254f35.js",
+        "200 https://fe-img-qc.xhscdn.com/ae55fda63fc305ae4a1be78974fbf7577cb6d44f",
+        "200 https://fe-static.xhscdn.com/formula-static/yamcha/public/js/864.7bca0c5.chunk.js",
+        "200 https://as.xiaohongshu.com/api/sec/v1/sbtsource",
+        "200 https://as.xiaohongshu.com/api/p/pj",
+        "200 https://fe-static.xhscdn.com/as/v1/3e44/public/bf7d4e32677698655a5cadc581fd09b3.js",
+        "200 https://fe-static.xhscdn.com/as/v1/f218/a15/public/04b29480233f4def5c875875b6bdc3b1.js",
+        "200 https://edith.xiaohongshu.com/api/sns/web/v1/zones",
+        "200 https://fe-static.xhscdn.com/as/v2/fp/c4a1036f72a59a66faa6f3db3ef2377c.js",
+        "200 https://apm-fe.xiaohongshu.com/api/data",
+        "200 https://as.xiaohongshu.com/api/sec/v1/scripting",
+        "200 https://apm-fe.xiaohongshu.com/api/data",
+        "200 https://apm-fe.xiaohongshu.com/api/data",
         "200 https://apm-fe.xiaohongshu.com/api/data",
         "200 https://as.xiaohongshu.com/api/sec/v1/shield/webprofile",
         "200 https://apm-fe.xiaohongshu.com/api/data",
         "200 https://apm-fe.xiaohongshu.com/api/data",
-        "200 https://as.xiaohongshu.com/api/sec/v1/shield/webprofile"
+        "200 https://as.xiaohongshu.com/api/sec/v1/shield/webprofile",
+        "200 https://apm-fe.xiaohongshu.com/api/data",
+        "200 https://as.xiaohongshu.com/api/sec/v1/shield/webprofile",
+        "200 https://apm-fe.xiaohongshu.com/api/data"
       ]
     }
   ],
