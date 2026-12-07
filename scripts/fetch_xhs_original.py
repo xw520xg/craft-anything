@@ -540,6 +540,29 @@ def extract_via_playwright(short_url, note_id, xsec_token, xsec_source, all_html
                                "image_list" in f["body"] or "imageList" in f["body"]
                                for f in feed_responses):
                             break
+                    # The /item/ shell mounts the app but doesn't fetch THIS
+                    # note. Trigger the SPA note-detail route client-side via
+                    # pushState+popstate (no server round-trip, so no geo 302),
+                    # then wait for the note feed API to fire.
+                    if not any("/api/sns/web/v1/feed" in f["url"] for f in feed_responses):
+                        xs = xsec_source or "app_share"
+                        for rte in ("discovery/item/%s", "explore/%s"):
+                            path = ("/%s" % rte) % note_id
+                            path += "?xsec_source=%s&xsec_token=%s" % (xs, urllib.parse.quote(xsec_token or "", safe=""))
+                            print("      pw client-nav to %s" % path[:70])
+                            try:
+                                page.evaluate(
+                                    "(p) => { window.history.pushState({}, '', p); "
+                                    "window.dispatchEvent(new PopStateEvent('popstate')); }",
+                                    path)
+                            except Exception as e:
+                                sys.stderr.write("   client-nav err: %s\n" % e)
+                            for _w in range(8):
+                                page.wait_for_timeout(2500)
+                                if any("/api/sns/web/v1/feed" in f["url"] for f in feed_responses):
+                                    break
+                            if any("/api/sns/web/v1/feed" in f["url"] for f in feed_responses):
+                                break
                 except Exception as e:
                     sys.stderr.write("   pw goto err: %s\n" % e)
                     continue
