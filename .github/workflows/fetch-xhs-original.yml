@@ -1,12 +1,21 @@
 name: Fetch XHS Original Images
 
-# Fetches the ORIGINAL images from a Xiaohongshu (小红书) wallpaper post share
-# link, using a GitHub Actions runner (which has unrestricted internet access
-# and can reach xhslink.cn / xiaohongshu.com / xhscdn.com). The fetched
-# originals are committed back to this branch under xhs-original-images/ so the
-# agent workspace can pull them down.
+# Fetches the ORIGINAL images from a Xiaohongshu (小红书 / RED) wallpaper post
+# share link, using a GitHub Actions runner (unrestricted internet access — can
+# reach xhslink.cn / xiaohongshu.com / xhscdn.com). The fetched originals are
+# committed back to the running branch under xhs-original-images/ and uploaded
+# as a workflow artifact.
+#
+# Trigger: push that touches xhs-trigger.json (the share URL lives in that file).
+# A push trigger runs the workflow FROM the branch it was pushed to, so the
+# workflow file does NOT need to be on the default branch. (workflow_dispatch is
+# also kept for manual runs once the workflow is registered on a default branch.)
 
 on:
+  push:
+    paths:
+      - 'xhs-trigger.json'
+      - '.github/workflows/fetch-xhs-original.yml'
   workflow_dispatch:
     inputs:
       share_url:
@@ -20,6 +29,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: fetch-xhs-original
@@ -40,21 +50,35 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Resolve inputs
+        id: in
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "share_url=${{ inputs.share_url }}" >> "$GITHUB_OUTPUT"
+            echo "out_dir=${{ inputs.out_dir }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "share_url=$(jq -r .share_url xhs-trigger.json)" >> "$GITHUB_OUTPUT"
+            echo "out_dir=$(jq -r '.out_dir // "xhs-original-images"' xhs-trigger.json)" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Fetch original images
         id: fetch
         run: |
           set -euo pipefail
-          python3 scripts/fetch_xhs_original.py "${{ inputs.share_url }}" "${{ inputs.out_dir }}"
-          echo "count=$(python3 -c "import json,os; print(len(json.load(open('${{ inputs.out_dir }}/manifest.json'))['images']))")" >> "$GITHUB_OUTPUT"
-          ls -la "${{ inputs.out_dir }}"
+          python3 scripts/fetch_xhs_original.py "${{ steps.in.outputs.share_url }}" "${{ steps.in.outputs.out_dir }}"
+          echo "count=$(python3 -c "import json; print(len(json.load(open('${{ steps.in.outputs.out_dir }}/manifest.json'))['images']))")" >> "$GITHUB_OUTPUT"
+          echo "manifest<<EOF" >> "$GITHUB_OUTPUT"
+          cat "${{ steps.in.outputs.out_dir }}/manifest.json" >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
+          ls -la "${{ steps.in.outputs.out_dir }}"
 
       - name: Commit originals
-        if: steps.fetch.outputs.count != '0'
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "${{ inputs.out_dir }}"
+          git add "${{ steps.in.outputs.out_dir }}"
           if git diff --cached --quiet; then
             echo "No new images to commit."
           else
@@ -62,10 +86,10 @@ jobs:
             git push
           fi
 
-      - name: Upload as artifact (always)
+      - name: Upload as artifact
         uses: actions/upload-artifact@v4
         with:
           name: xhs-original-images
-          path: ${{ inputs.out_dir }}/
+          path: ${{ steps.in.outputs.out_dir }}/
           if-no-files-found: error
           retention-days: 30
