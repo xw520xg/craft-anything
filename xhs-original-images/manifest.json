@@ -14,10 +14,10 @@
   "images": [
     {
       "index": 1,
-      "file": "xhs_6af41c6b000000002b03d43f_01.png",
-      "size": 304,
-      "http": 403,
-      "source_url": "https://fe-s10.rednotecdn.com/rednotelogo.png"
+      "file": "xhs_6af41c6b000000002b03d43f_01.jpg",
+      "size": 1157,
+      "http": 200,
+      "source_url": "https://ci.xiaohongshu.com/209f8cef-ad50-4299-8e5f-500fc0210353"
     }
   ],
   "exit_code": 0,
@@ -155,6 +155,104 @@
       "has_state": false,
       "state_summary": null,
       "head": "<a href=\"https://www.rednote.com/explore/6af41c6b000000002b03d43f?xsec_source=app_share&amp;xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=\">Found</a>.\n\n"
+    }
+  ],
+  "playwright_diag": [
+    {
+      "target": "https://www.xiaohongshu.com/item/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
+      "ua": "googlebot-smartphone",
+      "final_url": "https://www.xiaohongshu.com/website-login/error?redirectPath=https://www.xiaohongshu.com/item/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=&uuid=23b8cc81-d957-43f2-a0de-6ec838749293&error_code=300011&error_msg=%E5%BD%93%E5%89%8D%E8%B4%A6%E5%8F%B7%E5%AD%98%E5%9C%A8%E5%BC%82%E5%B8%B8%EF%BC%8C%E8%AF%B7%E5%88%87%E6%8D%A2%E8%B4%A6%E5%8F%B7%E5%90%8E%E9%87%8D%E8%AF%95&verifyMsg=",
+      "feed_responses": [
+        {
+          "url": "https://edith.xiaohongshu.com/api/growth/schubert/share/generate_code",
+          "status": 461,
+          "body_head": "{\"code\":300011,\"success\":true,\"msg\":\"当前账号存在异常，请切换账号后重试\",\"data\":{}}"
+        },
+        {
+          "url": "https://edith.xiaohongshu.com/api/growth/schubert/h5/city_pull",
+          "status": 461,
+          "body_head": "{\"code\":300011,\"success\":true,\"msg\":\"当前账号存在异常，请切换账号后重试\",\"data\":{}}"
+        },
+        {
+          "url": "https://edith.xiaohongshu.com/api/sns/web/racing_report",
+          "status": 461,
+          "body_head": "{\"code\":300011,\"success\":true,\"msg\":\"当前账号存在异常，请切换账号后重试\",\"data\":{}}"
+        },
+        {
+          "url": "https://edith.xiaohongshu.com/api/sns/web/v1/zones",
+          "status": 461,
+          "body_head": "{\"code\":300011,\"success\":true,\"msg\":\"当前账号存在异常，请切换账号后重试\",\"data\":{}}"
+        },
+        {
+          "url": "https://edith.xiaohongshu.com/api/sns/h5/v1/homefeed?page_no=1&page_size=10&category=recommend",
+          "status": 461,
+          "body_head": "{\"code\":300011,\"success\":true,\"msg\":\"当前账号存在异常，请切换账号后重试\",\"data\":{}}"
+        }
+      ],
+      "img_responses": [
+        "https://ci.xiaohongshu.com/209f8cef-ad50-4299-8e5f-500fc0210353?sign=33b86b6d6dfc2cc55c06cbb48e9c3e09&t=7c245f00&aegis=000"
+      ],
+      "all_req_urls": [
+        "200 https://www.xiaohongshu.com/item/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
+        "200 https://fe-static.xhscdn.com/formula-static/ranchi/public/css/allStyle.3757a26.css",
+        "200 https://fe-static.xhscdn.com/formula-static/ranchi/public/js/runtime.764221d.js",
+        "200 https://fe-static.xhscdn.com/formula-static/ranchi/public/js/vendor.10c8ced.js",
+        "200 https://fe-static.xhscdn.com/formula-static/ranchi/public/js/main.51784dc.js",
+        "200 https://ci.xiaohongshu.com/209f8cef-ad50-4299-8e5f-500fc0210353?sign=33b86b6d6dfc2cc55c06cbb48e9c3e09&t=7c245f00&aegis=000",
+        "200 https://picasso-static.xiaohongshu.com/fe-platform/24ab2e64bdbb79f1fee32dbe5bd35a17f3a53d9d.png?imageView2/1/format/jpg&nativeImg=true",
+        "200 https://fe-static.xhscdn.com/formula-static/ranchi/public/js/3616.0de23ec.chunk.js",
+        "200 https://fe-static.xhscdn.com/formula-static/ranchi/public/js/8860.34be1cc.chunk.js",
+        "200 https://fe-static.xhscdn.com/formula-static/ranchi/public/js/5242.ab07b0f.chunk.js",
+        "200 https://fe-static.xhscdn.com/formula-static/ranchi/public/js/1298.127d2e7.chunk.js",
+        "200 https://fe-static.xhscdn.com/formula-static/ranchi/public/js/8987.3f95c54.chunk.js",
+        "200 https://fe-static.xhscdn.com/formula-static/ranchi/public/js/6038.b30b0d7.chunk.js",
+        "200 https://fe-static.xhscdn.com/formula-static/ranchi/public/js/574.b256897.chunk.js",
+        "200 https://fe-video-qc.xhscdn.com/fe-platform-file/104101b831udegmhb2q06chlqrg9000000000018ckkuf4.js",
+        "206 https://fe-video-qc.xhscdn.com/fe-platform/8a2a0f74a2ea349486a2e2377f35d43497b8692d.mp4",
+        "200 https://t2.xiaohongshu.com/api/v2/collect",
+        "206 https://fe-video-qc.xhscdn.com/fe-platform/8a2a0f74a2ea349486a2e2377f35d43497b8692d.mp4",
+        "461 https://edith.xiaohongshu.com/api/growth/schubert/share/generate_code",
+        "461 https://edith.xiaohongshu.com/api/growth/schubert/h5/city_pull",
+        "461 https://edith.xiaohongshu.com/api/sns/web/racing_report",
+        "461 https://edith.xiaohongshu.com/api/sns/web/v1/zones",
+        "200 https://miniprogram.xiaohongshu.com/collect/pv",
+        "200 https://t2.xiaohongshu.com/api/v2/collect",
+        "461 https://edith.xiaohongshu.com/api/sns/h5/v1/homefeed?page_no=1&page_size=10&category=recommend",
+        "200 https://as.xiaohongshu.com/api/p/pj",
+        "200 https://as.xiaohongshu.com/api/sec/v1/scripting",
+        "200 https://www.xiaohongshu.com/website-login/error?redirectPath=https://www.xiaohongshu.com/item/6af41c6b000000002b03d43f?xsec_source=app_share",
+        "200 https://fe-static.xhscdn.com/formula-static/fe-login/public/resource/css/index.86390fa7.css",
+        "200 https://fe-static.xhscdn.com/as/v1/3e44/public/04b29480233f4def5c875875b6bdc3b1.js",
+        "200 https://fe-static.xhscdn.com/formula-static/fe-login/public/resource/js/library-polyfill.1618668a.js",
+        "200 https://fe-static.xhscdn.com/formula-static/fe-login/public/resource/js/library-axios.dfb82782.js",
+        "200 https://fe-static.xhscdn.com/formula-static/fe-login/public/resource/js/bundler-runtime.f23d6178.js",
+        "200 https://fe-static.xhscdn.com/formula-static/fe-login/public/resource/js/library-lodash.b65a6264.js",
+        "200 https://fe-static.xhscdn.com/formula-static/fe-login/public/resource/js/library-launcher.fbcc386a.js",
+        "200 https://fe-static.xhscdn.com/formula-static/fe-login/public/resource/js/index.82a5f621.js",
+        "200 https://fe-static.xhscdn.com/formula-static/fe-login/public/resource/js/library-vue.823ad7f3.js",
+        "200 https://fe-static.xhscdn.com/formula-static/fe-login/public/resource/js/214.7e0ae1f7.js",
+        "200 https://fe-static.xhscdn.com/formula-static/fe-login/public/resource/js/async/230.19ae3367.js",
+        "200 https://fe-static.xhscdn.com/formula-static/fe-login/public/resource/js/async/102.7aff0c69.js",
+        "200 https://fe-static.xhscdn.com/formula-static/fe-login/public/resource/css/async/102.dbf19fd3.css",
+        "200 https://as.xiaohongshu.com/api/p/pj",
+        "200 https://as.xiaohongshu.com/api/sec/v1/scripting",
+        "200 https://apm-fe.xiaohongshu.com/api/data",
+        "200 https://apm-fe.xiaohongshu.com/api/data",
+        "200 https://as.xiaohongshu.com/api/sec/v1/sbtsource",
+        "200 https://fe-static.xhscdn.com/as/v1/f218/a15/public/04b29480233f4def5c875875b6bdc3b1.js",
+        "200 https://fe-static.xhscdn.com/as/v1/3e44/public/bf7d4e32677698655a5cadc581fd09b3.js",
+        "200 https://fe-static.xhscdn.com/as/v2/fp/c4a1036f72a59a66faa6f3db3ef2377c.js",
+        "200 https://apm-fe.xiaohongshu.com/api/data",
+        "200 https://as.xiaohongshu.com/api/sec/v1/scripting",
+        "200 https://apm-fe.xiaohongshu.com/api/data",
+        "200 https://fe-platform.xhscdn.com/platform/104101l03191vdgp7km06cgm8b89g00000000019vg2tl6",
+        "200 https://apm-fe.xiaohongshu.com/api/data",
+        "200 https://apm-fe.xiaohongshu.com/api/data",
+        "200 https://apm-fe.xiaohongshu.com/api/data",
+        "200 https://as.xiaohongshu.com/api/sec/v1/shield/webprofile",
+        "200 https://apm-fe.xiaohongshu.com/api/data",
+        "200 https://apm-fe.xiaohongshu.com/api/data"
+      ]
     }
   ],
   "bodies_preview": [
