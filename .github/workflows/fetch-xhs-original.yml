@@ -82,7 +82,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "${{ steps.in.outputs.out_dir }}"
+          git add -A "${{ steps.in.outputs.out_dir }}"
           if git diff --cached --quiet; then
             echo "Nothing to commit."
           else

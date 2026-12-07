@@ -367,6 +367,47 @@ def fetch_note_html(note_id, xsec_token, xsec_source, attempts, out_dir):
     return best
 
 
+def _urls_from_feed_json(obj, acc):
+    """edith feed response: data.items[*].note_card.image_list[*].info_list[*].url
+    Be liberal: recursively find any 'url' near image-ish keys."""
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if k in ("image_list", "imageList", "images", "img_urls") and isinstance(v, list):
+                _collect_img_urls(v, acc)
+            else:
+                _urls_from_feed_json(v, acc)
+    elif isinstance(obj, list):
+        for v in obj:
+            _urls_from_feed_json(v, acc)
+
+
+def _collect_img_urls(lst, acc):
+    for item in lst:
+        if isinstance(item, dict):
+            cand = ""
+            for key in ("url_default", "urlDefault", "url", "original", "url_pre"):
+                if item.get(key):
+                    cand = item[key]
+                    break
+            if not cand and isinstance(item.get("info_list"), list):
+                for info in item["info_list"]:
+                    if isinstance(info, dict) and info.get("url"):
+                        cand = info["url"]
+                        break
+            if not cand and isinstance(item.get("infoList"), list):
+                for info in item["infoList"]:
+                    if isinstance(info, dict) and info.get("url"):
+                        cand = info["url"]
+                        break
+            if cand:
+                acc.append(normalize_url(cand))
+            # also descend
+            _urls_from_feed_json(item, acc)
+
+
+PW_DIAG = []
+
+
 def extract_via_playwright(short_url, note_id, xsec_token, xsec_source, all_html):
     try:
         from playwright.sync_api import sync_playwright
@@ -382,6 +423,8 @@ def extract_via_playwright(short_url, note_id, xsec_token, xsec_source, all_html
                         % (note_id, xs, xsec_token))
         targets.append("https://www.xiaohongshu.com/discovery/item/%s?xsec_source=%s&xsec_token=%s"
                         % (note_id, xs, xsec_token))
+        targets.append("https://www.xiaohongshu.com/explore/%s?xsec_source=%s&xsec_token=%s"
+                        % (note_id, xs, xsec_token))
     targets.append(short_url)
     gbot = CRAWLER_UAS[1][1]
     with sync_playwright() as p:
@@ -391,37 +434,113 @@ def extract_via_playwright(short_url, note_id, xsec_token, xsec_source, all_html
             ctx = browser.new_context(user_agent=ua, locale="zh-CN",
                                       viewport={"width": 1440, "height": 900})
             page = ctx.new_page()
+            feed_responses = []
+            img_responses = []
+            all_req_urls = []
+
+            def on_response(resp):
+                try:
+                    ru = resp.url
+                    all_req_urls.append("%d %s" % (resp.status, ru[:140]))
+                    if ("edith.xiaohongshu.com" in ru or "/api/sns/web" in ru
+                            or "/feed" in ru):
+                        try:
+                            body = resp.text()
+                        except Exception:
+                            body = ""
+                        feed_responses.append({"url": ru, "status": resp.status,
+                                               "body": body[:20000]})
+                    if is_real_image_url(ru) and ("xhscdn" in ru or "xiaohongshu" in ru):
+                        if ru not in img_responses:
+                            img_responses.append(ru)
+                except Exception:
+                    pass
+
+            page.on("response", on_response)
             for tgt in targets:
                 print("   pw[%s] goto %s" % (ua_name, tgt[:80]))
                 try:
                     page.goto(tgt, wait_until="domcontentloaded", timeout=60000)
                     try:
-                        page.wait_for_load_state("networkidle", timeout=15000)
+                        page.wait_for_load_state("networkidle", timeout=30000)
+                    except Exception:
+                        pass
+                    # give client JS extra time to fire the feed API
+                    try:
+                        page.wait_for_timeout(8000)
                     except Exception:
                         pass
                 except Exception as e:
                     sys.stderr.write("   pw goto err: %s\n" % e)
                     continue
-                print("      pw final url: %s" % page.url[:90])
-                try:
-                    st_json = page.evaluate(
-                        "() => { try { return JSON.stringify(window.__INITIAL_STATE__); }"
-                        " catch(e){ return null; } }")
-                except Exception:
-                    st_json = None
-                if st_json:
+                print("      pw final url: %s | feed_reqs=%d img_reqs=%d total_reqs=%d"
+                      % (page.url[:90], len(feed_responses), len(img_responses),
+                         len(all_req_urls)))
+                PW_DIAG.append({"target": tgt, "ua": ua_name,
+                                "final_url": page.url,
+                                "feed_responses": [{"url": f["url"], "status": f["status"],
+                                                    "body_head": f["body"][:600]}
+                                                   for f in feed_responses],
+                                "img_responses": img_responses[:50],
+                                "all_req_urls": all_req_urls[:120]})
+
+                # 1) parse captured feed API responses
+                for fr in feed_responses:
+                    body = fr["body"]
                     try:
-                        st = json.loads(st_json)
-                        nid, ttl, imgs = images_from_state(st, note_id)
-                        if nid:
-                            note_id = nid
-                        if ttl:
-                            title = ttl
-                        if imgs:
-                            urls = [u for u in imgs if is_real_image_url(u)]
-                            print("      pw state images: %d" % len(urls))
-                    except Exception as e:
-                        sys.stderr.write("   pw state parse err: %s\n" % e)
+                        obj = json.loads(body)
+                    except Exception:
+                        # try to extract a JSON substring
+                        m = re.search(r"\{.*\}", body, re.S)
+                        obj = json.loads(m.group(0)) if m else None
+                    if obj:
+                        acc = []
+                        _urls_from_feed_json(obj, acc)
+                        acc = [u for u in acc if is_real_image_url(u)]
+                        if acc:
+                            urls = list(dict.fromkeys(acc))
+                            print("      pw feed-api images: %d" % len(urls))
+                        # title
+                        try:
+                            items = obj["data"]["items"]
+                            if items:
+                                nc = items[0].get("note_card", {})
+                                title = nc.get("title") or nc.get("desc") or title
+                        except Exception:
+                            pass
+
+                # 2) state
+                if not urls:
+                    try:
+                        st_json = page.evaluate(
+                            "() => { try { return JSON.stringify(window.__INITIAL_STATE__); }"
+                            " catch(e){ return null; } }")
+                    except Exception:
+                        st_json = None
+                    if st_json:
+                        try:
+                            st = json.loads(st_json)
+                            nid, ttl, imgs = images_from_state(st, note_id)
+                            if nid:
+                                note_id = nid
+                            if ttl:
+                                title = ttl
+                            if imgs:
+                                urls = [u for u in imgs if is_real_image_url(u)]
+                                if urls:
+                                    print("      pw state images: %d" % len(urls))
+                        except Exception as e:
+                            sys.stderr.write("   pw state parse err: %s\n" % e)
+
+                # 3) network image responses (real image hits)
+                if not urls and img_responses:
+                    urls = [normalize_url(u) for u in img_responses
+                            if is_real_image_url(u)]
+                    urls = list(dict.fromkeys(urls))
+                    if urls:
+                        print("      pw network image hits: %d" % len(urls))
+
+                # 4) <img> srcs
                 if not urls:
                     try:
                         srcs = page.evaluate(
@@ -433,15 +552,6 @@ def extract_via_playwright(short_url, note_id, xsec_token, xsec_source, all_html
                         if cand:
                             urls = cand
                             print("      pw <img> images: %d" % len(cand))
-                    except Exception:
-                        pass
-                if not urls:
-                    try:
-                        og = page.evaluate(
-                            "() => { const m=document.querySelector('meta[property=\"og:image\"]');"
-                            " return m?m.content:null; }")
-                        if og and is_real_image_url(og):
-                            urls = [normalize_url(og)]
                     except Exception:
                         pass
                 if urls:
@@ -464,6 +574,12 @@ def main():
         sys.stderr.write("usage: fetch_xhs_original.py <share_url> [out_dir]\n")
         return 2
     os.makedirs(out_dir, exist_ok=True)
+    # clear stale output from previous runs so each commit reflects only this run
+    for fn in os.listdir(out_dir):
+        try:
+            os.remove(os.path.join(out_dir, fn))
+        except Exception:
+            pass
 
     attempts = []
 
@@ -556,6 +672,7 @@ def main():
                 "image_count": image_count, "images": images,
                 "exit_code": exit_code, "used_layer": used_layer,
                 "fetch_attempts": attempts,
+                "playwright_diag": PW_DIAG,
                 "bodies_preview": [{"url": u, "head": h[:1500]} for u, h in bodies[:6]],
             }, f, ensure_ascii=False, indent=2)
 
