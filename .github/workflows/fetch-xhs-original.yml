@@ -1,0 +1,71 @@
+name: Fetch XHS Original Images
+
+# Fetches the ORIGINAL images from a Xiaohongshu (小红书) wallpaper post share
+# link, using a GitHub Actions runner (which has unrestricted internet access
+# and can reach xhslink.cn / xiaohongshu.com / xhscdn.com). The fetched
+# originals are committed back to this branch under xhs-original-images/ so the
+# agent workspace can pull them down.
+
+on:
+  workflow_dispatch:
+    inputs:
+      share_url:
+        description: "XHS share link (xhslink.cn short link or full note URL)"
+        required: true
+        default: "https://xhslink.cn/o/2q8rf8vO9Wc"
+      out_dir:
+        description: "Output directory for originals"
+        required: false
+        default: "xhs-original-images"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-xhs-original
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Fetch original images
+        id: fetch
+        run: |
+          set -euo pipefail
+          python3 scripts/fetch_xhs_original.py "${{ inputs.share_url }}" "${{ inputs.out_dir }}"
+          echo "count=$(python3 -c "import json,os; print(len(json.load(open('${{ inputs.out_dir }}/manifest.json'))['images']))")" >> "$GITHUB_OUTPUT"
+          ls -la "${{ inputs.out_dir }}"
+
+      - name: Commit originals
+        if: steps.fetch.outputs.count != '0'
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "${{ inputs.out_dir }}"
+          if git diff --cached --quiet; then
+            echo "No new images to commit."
+          else
+            git commit -m "chore: fetch XHS original images for wallpaper replication (${{ steps.fetch.outputs.count }})"
+            git push
+          fi
+
+      - name: Upload as artifact (always)
+        uses: actions/upload-artifact@v4
+        with:
+          name: xhs-original-images
+          path: ${{ inputs.out_dir }}/
+          if-no-files-found: error
+          retention-days: 30
