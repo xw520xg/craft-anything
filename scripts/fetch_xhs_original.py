@@ -4,25 +4,20 @@
 # Fetches the ORIGINAL images from a Xiaohongshu (小红书 / RED) note, given a
 # share link (short link like https://xhslink.cn/o/xxxxx or a full note URL).
 #
-# Why this is non-trivial: from a US GitHub Actions runner, www.xiaohongshu.com
-# 302-redirects note pages to www.rednote.com -> /login (geo + login wall).
-# The short link carries an xsec_token that authorises viewing, and XHS exposes
-# a search-crawler SSR path (note pages are Google-indexed and the page sets
-# window.__XHS_SEARCH_CRAWLER_FLAG__). So the working route is:
-#
+# Route:
 #   L1. Walk the short link's redirects one hop at a time; capture noteId +
-#       xsec_token + xsec_source from the chain (they survive onto the
-#       rednote.com login URL too).
-#   L2. Fetch the note page on www.xiaohongshu.com (discovery/item/<id> and
-#       explore/<id>) WITH the xsec_token, using search-crawler User-Agents
-#       (Googlebot / Bingbot) as well as a desktop Chrome UA. The crawler SSR
-#       embeds window.__INITIAL_STATE__ -> note.noteDetailMap[id].note.imageList.
-#   L3. og:image meta from any fetched page.
-#   L4. Playwright headless Chromium (same crawler UAs) as a browser fallback.
-#   L5. Regex scan of all collected HTML for xhscdn.com image URLs.
-# Then strip the CDN resize query (?imageView2/...) to fetch ORIGINAL bytes.
-# A diagnostic manifest.json (chain, noteId, token, every fetch attempt) is
-# ALWAYS written and committed so the run is never a black box.
+#       xsec_token + xsec_source from the chain.
+#   L2. Fetch the note page on www.xiaohongshu.com with multiple URL forms
+#       (discovery/item, explore, item) x UAs (Googlebot desktop/smartphone,
+#       Bingbot, Chrome). XHS serves a search-crawler SSR for some of these
+#       that embeds window.__INITIAL_STATE__ -> note.noteDetailMap[id].note.
+#       We deep-scan the whole state for any imageList and dump the full HTML
+#       of every 200/state response for inspection.
+#   L3. og:image meta.
+#   L4. Playwright headless Chromium (crawler UAs) fallback.
+#   L5. STRICT regex scan (real image hosts only, never .js/.css).
+# Strip the CDN resize query (?imageView2/...) to fetch ORIGINAL bytes.
+# A diagnostic manifest.json + debug HTML dumps are ALWAYS committed.
 
 import json
 import os
@@ -43,6 +38,13 @@ CRAWLER_UAS = [
     ("bingbot", "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)"),
     ("chrome", UA),
 ]
+
+# hosts that serve real note images
+IMG_HOSTS = ("sns-img-", "ci-bd.xhscdn", "natalie.xhscdn", "ci.xiaohongshu")
+# static asset hosts / extensions to NEVER treat as images
+STATIC_BAD = ("fe-static.xhscdn.com", "fe-platform", ".js", ".css", ".html",
+              ".woff", ".svg", "formula-static", "runtime", "vendor", "main.",
+              "allstyle")
 
 
 def base_headers(referer="https://www.xiaohongshu.com/"):
@@ -178,6 +180,17 @@ def normalize_url(u):
                                     parsed.params, "", ""))
 
 
+def is_real_image_url(u):
+    low = u.lower()
+    if any(b in low for b in STATIC_BAD):
+        return False
+    # real XHS image hosts
+    if any(h in u for h in IMG_HOSTS):
+        return True
+    # otherwise require an image extension
+    return low.endswith((".jpg", ".jpeg", ".png", ".webp", ".gif"))
+
+
 def parse_initial_state(html):
     m = re.search(r"window\.__INITIAL_STATE__\s*=\s*(\{.*?\})\s*</script>",
                   html, re.S)
@@ -194,6 +207,35 @@ def parse_initial_state(html):
     except Exception as e:
         sys.stderr.write("   WARN: __INITIAL_STATE__ parse failed: %s\n" % e)
         return None
+
+
+def _img_obj_to_url(img):
+    if not isinstance(img, dict):
+        return ""
+    cand = (img.get("urlDefault") or img.get("url")
+            or img.get("original") or img.get("urlPre") or "")
+    if not cand and isinstance(img.get("infoList"), list):
+        for info in img["infoList"]:
+            if isinstance(info, dict) and info.get("url"):
+                cand = info["url"]
+    return cand
+
+
+def deep_find_images(obj, acc):
+    """Recursively find any imageList-like list in the state."""
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if k in ("imageList", "images", "imgList", "image_list") and isinstance(v, list):
+                for img in v:
+                    c = _img_obj_to_url(img)
+                    if c:
+                        acc.append(normalize_url(c))
+                    elif isinstance(img, str) and is_real_image_url(img):
+                        acc.append(normalize_url(img))
+            deep_find_images(v, acc)
+    elif isinstance(obj, list):
+        for v in obj:
+            deep_find_images(v, acc)
 
 
 def images_from_state(state, note_id):
@@ -215,20 +257,46 @@ def images_from_state(state, note_id):
             note = state["note"]["note"]
         except Exception:
             pass
-    if not note:
-        return note_id, title, []
-    title = note.get("title") or note.get("desc") or ""
     out = []
-    for img in note.get("imageList") or []:
-        cand = (img.get("urlDefault") or img.get("url")
-                or img.get("original") or img.get("urlPre") or "")
-        if not cand and img.get("infoList"):
-            for info in img["infoList"]:
-                if info.get("url"):
-                    cand = info["url"]
-        if cand:
-            out.append(normalize_url(cand))
+    if note:
+        title = note.get("title") or note.get("desc") or ""
+        for img in note.get("imageList") or []:
+            c = _img_obj_to_url(img)
+            if c:
+                out.append(normalize_url(c))
+    # deep fallback: scan whole state for imageList anywhere
+    if not out:
+        deep_acc = []
+        deep_find_images(state, deep_acc)
+        out = deep_acc
     return note_id, title, out
+
+
+def state_summary(state):
+    if not state:
+        return {}
+    def keys(d):
+        return list(d.keys())[:20] if isinstance(d, dict) else type(d).__name__
+    summ = {"top": keys(state)}
+    try:
+        summ["note"] = keys(state.get("note"))
+    except Exception:
+        pass
+    try:
+        ndm = state["note"]["noteDetailMap"]
+        summ["noteDetailMap_keys"] = list(ndm.keys())[:10]
+        for k, v in list(ndm.items())[:1]:
+            n = v.get("note", {})
+            summ["note_keys"] = keys(n)
+            summ["note_imageList_len"] = len(n.get("imageList") or [])
+            summ["note_title"] = (n.get("title") or "")[:80]
+    except Exception as e:
+        summ["noteDetailMap_err"] = str(e)
+    # deep image scan presence
+    acc = []
+    deep_find_images(state, acc)
+    summ["deep_image_count"] = len(acc)
+    return summ
 
 
 def og_image(html):
@@ -237,57 +305,65 @@ def og_image(html):
     if not m:
         m = re.search(r"<meta[^>]+content=['\"]([^'\"]+)['\"][^>]+property=['\"]og:image['\"]",
                       html, re.I)
-    return normalize_url(m.group(1)) if m else None
+    u = normalize_url(m.group(1)) if m else None
+    return u if (u and is_real_image_url(u)) else None
 
 
 def regex_images(*htmls):
     found = []
     for html in htmls:
         found += re.findall(
-            r"https?://(?:sns-img-[\w-]+|ci|ci-bd|natalie|ci\.xiaohongshu)\.[\w.-]+/[^\s\"'<>\\]+",
+            r"https?://(?:sns-img-[\w-]+|ci|ci-bd|natalie|ci\.xiaohongshu)\.[\w.-]+/[^\s\"'<>\\?]+",
             html)
-        found += re.findall(r"https?://[\w.-]*xhscdn\.com/[^\s\"'<>\\]+", html)
+        found += re.findall(r"https?://[\w.-]*xhscdn\.com/[^\s\"'<>\\?]+", html)
     seen = []
     for u in found:
         n = normalize_url(u)
-        if n not in seen:
+        if n not in seen and is_real_image_url(n):
             seen.append(n)
     return seen
 
 
-def fetch_note_html(note_id, xsec_token, xsec_source, attempts):
-    """Try note page with multiple URL forms x crawler/desktop UAs.
-    Records every attempt in `attempts`. Returns (url, html) best or None."""
+def fetch_note_html(note_id, xsec_token, xsec_source, attempts, out_dir):
     candidates = []
     if xsec_token:
-        xs = xsec_source or "pc_note"
-        for path in ("discovery/item/%s", "explore/%s", "item/%s"):
+        xs = xsec_source or "app_share"
+        for path in ("item/%s", "discovery/item/%s", "explore/%s"):
             candidates.append("https://www.xiaohongshu.com/" + path % note_id
                               + "?xsec_source=%s&xsec_token=%s" % (xs, xsec_token))
     else:
         for path in ("explore/%s", "discovery/item/%s"):
             candidates.append("https://www.xiaohongshu.com/" + path % note_id)
     best = None
+    dbg_idx = 0
     for url in candidates:
         for name, ua in CRAWLER_UAS:
             hh = headers_for(name, ua, url)
             code, body, loc = fetch_no_follow(url, hh)
             html = body.decode("utf-8", errors="replace")
+            has_state = "window.__INITIAL_STATE__" in html
             rec = {"url": url, "ua": name, "code": code, "bytes": len(html),
-                   "redirect": loc,
-                   "has_state": "window.__INITIAL_STATE__" in html,
-                   "has_imageList": "imageList" in html,
-                   "has_og_image": "og:image" in html.lower(),
-                   "head": html[:1200]}
+                   "redirect": loc, "has_state": has_state,
+                   "state_summary": None, "head": html[:1500]}
+            if has_state and code == 200:
+                st = parse_initial_state(html)
+                if st is not None:
+                    rec["state_summary"] = state_summary(st)
+                    dbg_idx += 1
+                    dbg_path = os.path.join(out_dir, "debug_state_%d.html" % dbg_idx)
+                    with open(dbg_path, "w", encoding="utf-8") as f:
+                        f.write(html)
+                    with open(dbg_path.replace(".html", ".json"), "w",
+                              encoding="utf-8") as f:
+                        json.dump(st, f, ensure_ascii=False, indent=1)
+                    print("   DUMP %s (%s, %d bytes, state ok)"
+                          % (dbg_path, name, len(html)))
             attempts.append(rec)
-            print("   try %-28s [%s] code=%d bytes=%d state=%s imageList=%s og=%s loc=%s"
-                  % (url.split("/", 3)[-1][:28], name, code, len(html),
-                     rec["has_state"], rec["has_imageList"], rec["has_og_image"],
-                     (loc or "")[:60]))
-            if rec["has_imageList"] or rec["has_state"]:
+            print("   try %-30s [%s] code=%d bytes=%d state=%s loc=%s"
+                  % (url.split("xiaohongshu.com/", 1)[-1][:30], name, code,
+                     len(html), has_state, (loc or "")[:60]))
+            if has_state:
                 best = (url, html)
-                if rec["has_imageList"]:
-                    return best
     return best
 
 
@@ -301,17 +377,17 @@ def extract_via_playwright(short_url, note_id, xsec_token, xsec_source, all_html
     title = ""
     targets = []
     if xsec_token:
-        xs = xsec_source or "pc_note"
+        xs = xsec_source or "app_share"
+        targets.append("https://www.xiaohongshu.com/item/%s?xsec_source=%s&xsec_token=%s"
+                        % (note_id, xs, xsec_token))
         targets.append("https://www.xiaohongshu.com/discovery/item/%s?xsec_source=%s&xsec_token=%s"
-                       % (note_id, xs, xsec_token))
-        targets.append("https://www.xiaohongshu.com/explore/%s?xsec_source=%s&xsec_token=%s"
-                       % (note_id, xs, xsec_token))
+                        % (note_id, xs, xsec_token))
     targets.append(short_url)
-    gbot_ua = CRAWLER_UAS[0][1]
+    gbot = CRAWLER_UAS[1][1]
     with sync_playwright() as p:
         browser = p.chromium.launch(
             headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
-        for ua_name, ua in [("googlebot", gbot_ua), ("chrome", UA)]:
+        for ua_name, ua in [("googlebot-smartphone", gbot), ("chrome", UA)]:
             ctx = browser.new_context(user_agent=ua, locale="zh-CN",
                                       viewport={"width": 1440, "height": 900})
             page = ctx.new_page()
@@ -342,18 +418,17 @@ def extract_via_playwright(short_url, note_id, xsec_token, xsec_source, all_html
                         if ttl:
                             title = ttl
                         if imgs:
-                            urls = imgs
-                            print("      pw __INITIAL_STATE__ images: %d" % len(imgs))
+                            urls = [u for u in imgs if is_real_image_url(u)]
+                            print("      pw state images: %d" % len(urls))
                     except Exception as e:
                         sys.stderr.write("   pw state parse err: %s\n" % e)
                 if not urls:
                     try:
                         srcs = page.evaluate(
                             "() => { const s=[]; document.querySelectorAll('img').forEach(i=>{ "
-                            "if(i.src)s.push(i.src); "
-                            "if(i.srcset)i.srcset.split(',').forEach(p=>s.push(p.trim().split(' ')[0])); }); return s; }")
+                            "if(i.src)s.push(i.src); }); return s; }")
                         cand = [normalize_url(s) for s in srcs
-                                if ("xhscdn" in s or "xiaohongshu" in s)]
+                                if is_real_image_url(s)]
                         cand = list(dict.fromkeys(cand))
                         if cand:
                             urls = cand
@@ -365,9 +440,8 @@ def extract_via_playwright(short_url, note_id, xsec_token, xsec_source, all_html
                         og = page.evaluate(
                             "() => { const m=document.querySelector('meta[property=\"og:image\"]');"
                             " return m?m.content:null; }")
-                        if og:
+                        if og and is_real_image_url(og):
                             urls = [normalize_url(og)]
-                            print("      pw og:image: %s" % og)
                     except Exception:
                         pass
                 if urls:
@@ -408,8 +482,8 @@ def main():
     all_html = [h for _, h in bodies]
     urls = []
     title = ""
+    used_layer = "none"
 
-    # L1c: __INITIAL_STATE__ already in a chain body
     for html in all_html:
         st = parse_initial_state(html)
         if st:
@@ -419,14 +493,14 @@ def main():
             if ttl:
                 title = ttl
             if imgs:
-                urls = imgs
-                print("   L1c images from chain state: %d" % len(imgs))
+                urls = [u for u in imgs if is_real_image_url(u)]
+                used_layer = "L1c-chain-state"
+                print("   L1c images from chain state: %d" % len(urls))
                 break
 
-    # L2: note page with crawler UAs + xsec_token
     if not urls and note_id:
-        print("== L2: fetch note page (crawler + desktop UAs, xsec_token)")
-        best = fetch_note_html(note_id, xsec_token, xsec_source, attempts)
+        print("== L2: fetch note page (multi-UA, xsec_token)")
+        best = fetch_note_html(note_id, xsec_token, xsec_source, attempts, out_dir)
         if best:
             nurl, nhtml = best
             all_html.append(nhtml)
@@ -438,15 +512,16 @@ def main():
                 if ttl:
                     title = ttl
                 if imgs:
-                    urls = imgs
-                    print("   L2 images from note state: %d" % len(imgs))
+                    urls = [u for u in imgs if is_real_image_url(u)]
+                    used_layer = "L2-note-state"
+                    print("   L2 images from note state: %d" % len(urls))
             if not urls:
                 og = og_image(nhtml)
                 if og:
                     urls = [og]
+                    used_layer = "L3-og"
                     print("   L3 og:image: %s" % og)
 
-    # L4: Playwright
     if not urls and note_id:
         print("== L4: Playwright fallback")
         try:
@@ -458,18 +533,19 @@ def main():
                 title = ttl
             if imgs:
                 urls = imgs
-                print("   L4 playwright images: %d" % len(imgs))
+                used_layer = "L4-playwright"
+                print("   L4 playwright images: %d" % len(urls))
         except Exception as e:
             sys.stderr.write("   playwright crashed: %s\n" % e)
 
-    # L5: regex
     if not urls:
-        print("== L5: regex fallback")
+        print("== L5: strict regex fallback")
         urls = regex_images(*all_html)
+        used_layer = "L5-regex" if urls else "none"
         print("   L5 regex images: %d" % len(urls))
 
     urls = list(dict.fromkeys(urls))
-    print("   TOTAL images found: %d" % len(urls))
+    print("   TOTAL images found: %d (via %s)" % (len(urls), used_layer))
 
     def write_manifest(image_count, images, exit_code):
         with open(os.path.join(out_dir, "manifest.json"), "w", encoding="utf-8") as f:
@@ -478,16 +554,13 @@ def main():
                 "note_id": note_id, "xsec_token": xsec_token,
                 "xsec_source": xsec_source, "title": title,
                 "image_count": image_count, "images": images,
-                "exit_code": exit_code,
+                "exit_code": exit_code, "used_layer": used_layer,
                 "fetch_attempts": attempts,
                 "bodies_preview": [{"url": u, "head": h[:1500]} for u, h in bodies[:6]],
             }, f, ensure_ascii=False, indent=2)
 
     if not urls:
         sys.stderr.write("ERROR: no images extracted.\n")
-        for url, html in bodies[:3]:
-            sys.stderr.write("---- body @ %s (first 1200) ----\n" % url)
-            sys.stderr.write(html[:1200] + "\n")
         write_manifest(0, [], 3)
         return 3
 
@@ -495,24 +568,25 @@ def main():
     saved = []
     for i, u in enumerate(urls, 1):
         ext = ".jpg"
-        path = urllib.parse.urlparse(u).path.lower()
+        low = u.lower()
         for e in (".png", ".jpeg", ".jpg", ".webp", ".gif"):
-            if path.endswith(e):
+            if low.endswith(e):
                 ext = e
                 break
         fname = "xhs_%s_%02d%s" % (note_id or "note", i, ext)
         fpath = os.path.join(out_dir, fname)
         print("   [%d/%d] %s -> %s" % (i, len(urls), u, fpath))
         try:
-            dcode, dbody, _ = fetch_no_follow(
-                u, headers_for("chrome", UA, "https://www.xiaohongshu.com/"))
+            ih = headers_for("chrome", UA, "https://www.xiaohongshu.com/")
+            ih["Accept"] = "image/avif,image/webp,image/*,*/*;q=0.8"
+            ih["Sec-Fetch-Dest"] = "image"
+            ih["Sec-Fetch-Mode"] = "no-cors"
+            ih["Sec-Fetch-Site"] = "cross-site"
+            dcode, dbody, _ = fetch_no_follow(u, ih)
             if (dcode and dcode >= 400) or not dbody:
-                ih = headers_for("chrome", UA, "https://www.xiaohongshu.com/")
-                ih["Accept"] = "image/avif,image/webp,image/*,*/*;q=0.8"
-                ih["Sec-Fetch-Dest"] = "image"
-                ih["Sec-Fetch-Mode"] = "no-cors"
-                ih["Sec-Fetch-Site"] = "cross-site"
-                dcode, dbody, _ = fetch_no_follow(u, ih)
+                dcode, dbody, _ = fetch_no_follow(
+                    u, headers_for("googlebot", CRAWLER_UAS[0][1],
+                                   "https://www.xiaohongshu.com/"))
             with open(fpath, "wb") as f:
                 f.write(dbody)
             saved.append({"index": i, "file": fname, "size": len(dbody),
@@ -522,7 +596,7 @@ def main():
 
     code = 0 if saved else 4
     write_manifest(len(saved), saved, code)
-    print("== done: %d images saved to %s" % (len(saved), out_dir))
+    print("== done: %d images saved to %s (via %s)" % (len(saved), out_dir, used_layer))
     print("   title: %s" % title)
     return code
 
