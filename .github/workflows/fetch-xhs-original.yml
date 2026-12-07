@@ -51,7 +51,7 @@ jobs:
       - name: Install Playwright + Chromium (browser fallback)
         run: |
           set -euo pipefail
-          python -m pip install --quiet playwright
+          python -m pip install --quiet playwright playwright-stealth
           python -m playwright install --with-deps chromium
 
       - name: Resolve inputs

@@ -408,6 +408,19 @@ def _collect_img_urls(lst, acc):
 PW_DIAG = []
 
 
+STEALTH_INIT = """
+() => {
+  Object.defineProperty(navigator, 'webdriver', {get: () => undefined});
+  Object.defineProperty(navigator, 'plugins', {get: () => [1,2,3,4,5]});
+  Object.defineProperty(navigator, 'languages', {get: () => ['zh-CN','zh','en']});
+  window.chrome = window.chrome || {runtime:{}};
+  Object.defineProperty(navigator, 'permissions', {get: () => ({query: () => Promise.resolve({state:'granted'})})});
+  const origQuery = window.navigator.permissions && window.navigator.permissions.query;
+  if (origQuery) window.navigator.permissions.query = (p) => p.name==='notifications'?Promise.resolve({state:'prompt'}):origQuery(p);
+}
+"""
+
+
 def extract_via_playwright(short_url, note_id, xsec_token, xsec_source, all_html):
     try:
         from playwright.sync_api import sync_playwright
@@ -427,13 +440,68 @@ def extract_via_playwright(short_url, note_id, xsec_token, xsec_source, all_html
                         % (note_id, xs, xsec_token))
     targets.append(short_url)
     gbot = CRAWLER_UAS[1][1]
+
+    # try stealth+headed first (xvfb), then plain headless
+    mode_list = [("stealth", True, True), ("plain", False, False)]
     with sync_playwright() as p:
         browser = p.chromium.launch(
-            headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
-        for ua_name, ua in [("googlebot-smartphone", gbot), ("chrome", UA)]:
+            headless=True, args=["--no-sandbox", "--disable-dev-shm-usage",
+                                 "--disable-blink-features=AutomationControlled"])
+        for mode_name, want_stealth, _headed in mode_list:
+            ua_name = "googlebot-smartphone"
+            ua = gbot
             ctx = browser.new_context(user_agent=ua, locale="zh-CN",
-                                      viewport={"width": 1440, "height": 900})
+                                      viewport={"width": 1440, "height": 900},
+                                      extra_http_headers={"Accept-Language": "zh-CN,zh;q=0.9"})
+            # seed a realistic webId cookie so the anti-bot sees a "returning" client
+            try:
+                ctx.add_cookies([
+                    {"name": "webId", "value": "abcdef0123456789abcdef0123456789",
+                     "domain": ".xiaohongshu.com", "path": "/"},
+                    {"name": "gid", "value": "y0Y0Y0Y0Y0Y0Y0Y0Y0Y0Y0Y0Y0Y0",
+                     "domain": ".xiaohongshu.com", "path": "/"},
+                ])
+            except Exception:
+                pass
+            if want_stealth:
+                try:
+                    from playwright_stealth import Stealth
+                    Stealth().apply_stealth_sync(ctx)
+                except Exception:
+                    try:
+                        from playwright_stealth import stealth_sync
+                        stealth_sync(ctx)
+                    except Exception as e:
+                        sys.stderr.write("   stealth pkg unavailable: %s\n" % e)
+                try:
+                    ctx.add_init_script(STEALTH_INIT)
+                except Exception:
+                    pass
             page = ctx.new_page()
+
+            # The /item/ page only returns 200 for a googlebot UA, but XHS may
+            # 461-block API calls that carry a crawler UA. Rewrite the UA on
+            # API endpoints (edith/as) to a real Chrome UA, keep googlebot for
+            # the document so the SSR shell still loads.
+            def _is_api(url):
+                return ("edith.xiaohongshu.com" in url or "/api/sns/" in url
+                        or "as.xiaohongshu.com" in url)
+
+            def _patch_api(route, request):
+                try:
+                    h = dict(request.headers)
+                    h["user-agent"] = UA
+                    h.pop("from", None)
+                    h["accept"] = "application/json, text/plain, */*"
+                    route.continue_(headers=h)
+                except Exception:
+                    route.continue_()
+
+            try:
+                page.route(_is_api, _patch_api)
+            except Exception as e:
+                sys.stderr.write("   route setup err: %s\n" % e)
+
             feed_responses = []
             img_responses = []
             all_req_urls = []
@@ -449,7 +517,7 @@ def extract_via_playwright(short_url, note_id, xsec_token, xsec_source, all_html
                         except Exception:
                             body = ""
                         feed_responses.append({"url": ru, "status": resp.status,
-                                               "body": body[:20000]})
+                                               "body": body[:30000]})
                     if is_real_image_url(ru) and ("xhscdn" in ru or "xiaohongshu" in ru):
                         if ru not in img_responses:
                             img_responses.append(ru)
@@ -458,41 +526,47 @@ def extract_via_playwright(short_url, note_id, xsec_token, xsec_source, all_html
 
             page.on("response", on_response)
             for tgt in targets:
-                print("   pw[%s] goto %s" % (ua_name, tgt[:80]))
+                print("   pw[%s|%s] goto %s" % (mode_name, ua_name, tgt[:80]))
                 try:
                     page.goto(tgt, wait_until="domcontentloaded", timeout=60000)
                     try:
-                        page.wait_for_load_state("networkidle", timeout=30000)
+                        page.wait_for_load_state("networkidle", timeout=20000)
                     except Exception:
                         pass
-                    # give client JS extra time to fire the feed API
-                    try:
-                        page.wait_for_timeout(8000)
-                    except Exception:
-                        pass
+                    # give aegis + client JS time to call the note feed API
+                    for _ in range(6):
+                        page.wait_for_timeout(3000)
+                        if any("/api/sns/web/v1/feed" in f["url"] or
+                               "image_list" in f["body"] or "imageList" in f["body"]
+                               for f in feed_responses):
+                            break
                 except Exception as e:
                     sys.stderr.write("   pw goto err: %s\n" % e)
                     continue
-                print("      pw final url: %s | feed_reqs=%d img_reqs=%d total_reqs=%d"
+                print("      pw final url: %s | feed=%d img=%d reqs=%d"
                       % (page.url[:90], len(feed_responses), len(img_responses),
                          len(all_req_urls)))
-                PW_DIAG.append({"target": tgt, "ua": ua_name,
+                PW_DIAG.append({"mode": mode_name, "ua": ua_name, "target": tgt,
                                 "final_url": page.url,
                                 "feed_responses": [{"url": f["url"], "status": f["status"],
                                                     "body_head": f["body"][:600]}
                                                    for f in feed_responses],
                                 "img_responses": img_responses[:50],
-                                "all_req_urls": all_req_urls[:120]})
+                                "all_req_urls": all_req_urls[:140]})
 
                 # 1) parse captured feed API responses
                 for fr in feed_responses:
                     body = fr["body"]
+                    obj = None
                     try:
                         obj = json.loads(body)
                     except Exception:
-                        # try to extract a JSON substring
                         m = re.search(r"\{.*\}", body, re.S)
-                        obj = json.loads(m.group(0)) if m else None
+                        if m:
+                            try:
+                                obj = json.loads(m.group(0))
+                            except Exception:
+                                obj = None
                     if obj:
                         acc = []
                         _urls_from_feed_json(obj, acc)
@@ -500,7 +574,6 @@ def extract_via_playwright(short_url, note_id, xsec_token, xsec_source, all_html
                         if acc:
                             urls = list(dict.fromkeys(acc))
                             print("      pw feed-api images: %d" % len(urls))
-                        # title
                         try:
                             items = obj["data"]["items"]
                             if items:
@@ -532,7 +605,7 @@ def extract_via_playwright(short_url, note_id, xsec_token, xsec_source, all_html
                         except Exception as e:
                             sys.stderr.write("   pw state parse err: %s\n" % e)
 
-                # 3) network image responses (real image hits)
+                # 3) network image hits (real images the browser actually loaded)
                 if not urls and img_responses:
                     urls = [normalize_url(u) for u in img_responses
                             if is_real_image_url(u)]
