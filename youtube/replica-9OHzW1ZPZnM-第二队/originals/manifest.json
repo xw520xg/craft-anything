@@ -1,0 +1,31 @@
+{
+  "video_url": "https://m.youtube.com/watch?v=9OHzW1ZPZnM",
+  "fetched_at": "2026-12-07T12:16:53+00:00",
+  "method": "yt-dlp (best mp4) + ffmpeg even-spaced key frames",
+  "download_ok": false,
+  "video_file": null,
+  "video": {},
+  "frame_count": 0,
+  "frames": [],
+  "log": [
+    "$ yt-dlp --no-playlist --no-warnings --retries 5 --fragment-retries 5 --socket-timeout 30 -o youtube/replica-9OHzW1ZPZnM-第二队/originals/原片_video.%(ext)s -f best[ext=mp4]/best https://m.youtube.com/watch?v=9OHzW1ZPZnM",
+    "  [youtube] Extracting URL: https://m.youtube.com/watch?v=9OHzW1ZPZnM",
+    "  [youtube] 9OHzW1ZPZnM: Downloading webpage",
+    "  [youtube] 9OHzW1ZPZnM: Downloading visionos player API JSON",
+    "  ERROR: [youtube] 9OHzW1ZPZnM: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies",
+    "  attempt failed (exit 1), trying next selector",
+    "$ yt-dlp --no-playlist --no-warnings --retries 5 --fragment-retries 5 --socket-timeout 30 -o youtube/replica-9OHzW1ZPZnM-第二队/originals/原片_video.%(ext)s -f bv*+ba/b --merge-output-format mp4 https://m.youtube.com/watch?v=9OHzW1ZPZnM",
+    "  [youtube] Extracting URL: https://m.youtube.com/watch?v=9OHzW1ZPZnM",
+    "  [youtube] 9OHzW1ZPZnM: Downloading webpage",
+    "  [youtube] 9OHzW1ZPZnM: Downloading visionos player API JSON",
+    "  ERROR: [youtube] 9OHzW1ZPZnM: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies",
+    "  attempt failed (exit 1), trying next selector",
+    "$ yt-dlp --no-playlist --no-warnings --retries 5 --fragment-retries 5 --socket-timeout 30 -o youtube/replica-9OHzW1ZPZnM-第二队/originals/原片_video.%(ext)s https://m.youtube.com/watch?v=9OHzW1ZPZnM",
+    "  [youtube] Extracting URL: https://m.youtube.com/watch?v=9OHzW1ZPZnM",
+    "  [youtube] 9OHzW1ZPZnM: Downloading webpage",
+    "  [youtube] 9OHzW1ZPZnM: Downloading visionos player API JSON",
+    "  ERROR: [youtube] 9OHzW1ZPZnM: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies",
+    "  attempt failed (exit 1), trying next selector",
+    "video: None {}"
+  ]
+}
