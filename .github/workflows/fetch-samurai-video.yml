@@ -21,6 +21,8 @@ jobs:
           python -m pip install -q -U yt-dlp gdown
           # The creator's public download link, listed in the video's description.
           gdown 'https://drive.google.com/uc?id=12XNYs6y2MzD5ekyGxJzrZ9F2h7nGa6fd' -O result/creator-download > result/gdown.log 2>&1 || true
+          file result/creator-download > result/type.log || true
+          unzip -l result/creator-download > result/archive.log 2>&1 || true
           if ! ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 result/creator-download > result/probe.txt 2>&1; then
             rm -f result/creator-download
             yt-dlp --no-playlist -f 'best[ext=mp4]/best' -o 'result/youtube.%(ext)s' 'https://www.youtube.com/watch?v=9OHzW1ZPZnM' > result/ytdlp.log 2>&1 || true
