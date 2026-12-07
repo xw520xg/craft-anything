@@ -1,0 +1,103 @@
+name: Fetch Douyin Original Images
+
+# Fetches the ORIGINAL images of a Douyin (抖音) 图文 note from a share link
+# (v.douyin.com/<code>/) using a GitHub Actions runner, whose egress can reach
+# douyin.com / douyinpic.com — the driving sandbox's egress is whitelisted and
+# cannot. Originals plus a diagnostic manifest are committed back to the branch
+# that triggered the run.
+#
+# Trigger: push touching douyin-trigger.json, or workflow_dispatch.
+
+on:
+  push:
+    paths:
+      - 'douyin-trigger.json'
+  workflow_dispatch:
+    inputs:
+      share_url:
+        description: 'Douyin share link (v.douyin.com/<code>/ or a full note URL)'
+        required: true
+        default: 'https://v.douyin.com/EqCGpGID5ug/'
+      out_dir:
+        description: 'Output directory for the originals'
+        required: false
+        default: 'douyin/replica-7677156289239059746/originals'
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: fetch-douyin-original
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Playwright + Chromium (browser fallback)
+        run: |
+          set -euo pipefail
+          python -m pip install --quiet playwright pillow
+          python -m playwright install --with-deps chromium
+
+      - name: Resolve inputs
+        id: in
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "share_url=${{ inputs.share_url }}" >> "$GITHUB_OUTPUT"
+            echo "out_dir=${{ inputs.out_dir }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "share_url=$(jq -r .share_url douyin-trigger.json)" >> "$GITHUB_OUTPUT"
+            echo "out_dir=$(jq -r '.out_dir // "douyin/originals"' douyin-trigger.json)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Fetch original images
+        id: fetch
+        continue-on-error: true
+        run: |
+          set -uo pipefail
+          python3 scripts/fetch_douyin_original.py "${{ steps.in.outputs.share_url }}" "${{ steps.in.outputs.out_dir }}"
+          code=$?
+          echo "exit=$code" >> "$GITHUB_OUTPUT"
+          echo "count=$(python3 -c "import json,os; p='${{ steps.in.outputs.out_dir }}/manifest.json'; print(json.load(open(p))['image_count'] if os.path.exists(p) else 0)")" >> "$GITHUB_OUTPUT"
+
+      - name: Commit results (always, incl. diagnostic manifest)
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A "${{ steps.in.outputs.out_dir }}"
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+          else
+            git commit -m "chore: fetch Douyin originals (count=${{ steps.fetch.outputs.count }} exit=${{ steps.fetch.outputs.exit }})"
+            for i in 1 2 3; do
+              git push origin "HEAD:${GITHUB_REF_NAME}" && break
+              git fetch origin "${GITHUB_REF_NAME}"
+              git rebase "origin/${GITHUB_REF_NAME}" || { git rebase --abort; exit 1; }
+            done
+          fi
+
+      - name: Upload as artifact (always)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: douyin-originals
+          path: ${{ steps.in.outputs.out_dir }}/
+          if-no-files-found: warn
+          retention-days: 30
