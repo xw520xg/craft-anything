@@ -2,14 +2,13 @@ name: Fetch XHS Original Images
 
 # Fetches the ORIGINAL images from a Xiaohongshu (小红书 / RED) wallpaper post
 # share link, using a GitHub Actions runner (unrestricted internet access — can
-# reach xhslink.cn / xiaohongshu.com / xhscdn.com). The fetched originals are
-# committed back to the running branch under xhs-original-images/ and uploaded
-# as a workflow artifact.
+# reach xhslink.cn / xiaohongshu.com / rednote.com / xhscdn.com). The fetched
+# originals AND a diagnostic manifest are committed back to the running branch
+# under xhs-original-images/ and uploaded as a workflow artifact.
 #
 # Trigger: push that touches xhs-trigger.json (the share URL lives in that file).
 # A push trigger runs the workflow FROM the branch it was pushed to, so the
-# workflow file does NOT need to be on the default branch. (workflow_dispatch is
-# also kept for manual runs once the workflow is registered on a default branch.)
+# workflow file does NOT need to be on the default branch.
 
 on:
   push:
@@ -49,6 +48,12 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Install Playwright + Chromium (browser fallback)
+        run: |
+          set -euo pipefail
+          python -m pip install --quiet playwright
+          python -m playwright install --with-deps chromium
+
       - name: Resolve inputs
         id: in
         run: |
@@ -65,33 +70,31 @@ jobs:
         id: fetch
         continue-on-error: true
         run: |
-          set -euo pipefail
+          set -uo pipefail
           python3 scripts/fetch_xhs_original.py "${{ steps.in.outputs.share_url }}" "${{ steps.in.outputs.out_dir }}"
-          echo "count=$(python3 -c "import json; print(len(json.load(open('${{ steps.in.outputs.out_dir }}/manifest.json'))['images']))")" >> "$GITHUB_OUTPUT"
-          echo "manifest<<EOF" >> "$GITHUB_OUTPUT"
-          cat "${{ steps.in.outputs.out_dir }}/manifest.json" >> "$GITHUB_OUTPUT"
-          echo "EOF" >> "$GITHUB_OUTPUT"
-          ls -la "${{ steps.in.outputs.out_dir }}"
+          code=$?
+          echo "exit=$code" >> "$GITHUB_OUTPUT"
+          echo "count=$(python3 -c "import json,os; p='${{ steps.in.outputs.out_dir }}/manifest.json'; print(len(json.load(open(p))['images']) if os.path.exists(p) else 0)")" >> "$GITHUB_OUTPUT"
 
-      - name: Commit originals
-        if: steps.fetch.outcome == 'success' && steps.fetch.outputs.count != '0'
+      - name: Commit results (always, incl. diagnostic manifest)
+        if: always()
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "${{ steps.in.outputs.out_dir }}"
           if git diff --cached --quiet; then
-            echo "No new images to commit."
+            echo "Nothing to commit."
           else
-            git commit -m "chore: fetch XHS original images for wallpaper replication (${{ steps.fetch.outputs.count }})"
+            git commit -m "chore: fetch XHS original images (count=${{ steps.fetch.outputs.count }} exit=${{ steps.fetch.outputs.exit }})"
             git push
           fi
 
-      - name: Upload as artifact
+      - name: Upload as artifact (always)
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: xhs-original-images
           path: ${{ steps.in.outputs.out_dir }}/
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 30

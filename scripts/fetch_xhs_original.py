@@ -4,26 +4,22 @@
 # Fetches the ORIGINAL images from a Xiaohongshu (小红书 / RED) note, given a
 # share link (short link like https://xhslink.cn/o/xxxxx or a full note URL).
 #
-# Route (designed to survive the rednote.com login-wall redirect):
-#   1. Resolve the share link by following redirects ONE HOP AT A TIME (a
-#      no-follow opener), collecting every URL and every body along the chain.
-#      This captures the noteId even when the chain ends on a rednote.com
-#      login wall, because the login-wall page carries the target path
-#      (discovery/item/<id>) in its redirectPath / next / location fields.
-#   2. Extract the noteId from the whole chain + all bodies (multiple
-#      patterns: /discovery/item/<id>, /explore/<id>, /item/<id>, noteId=,
-#      "noteId":"...", og:url, etc.).
-#   3. With the noteId, fetch the SSR note page directly from
-#      xiaohongshu.com (explore/<id> then discovery/item/<id>), which embeds
-#      window.__INITIAL_STATE__ -> note.noteDetailMap[id].note.imageList.
-#   4. Strip the CDN resize query (?imageView2/...) so the ORIGINAL
-#      full-resolution bytes are served, then download each image.
-#   5. Fallbacks if __INITIAL_STATE__ has no images: parse og:image meta,
-#      then regex-scan all collected HTML for xhscdn.com / ci.xiaohongshu.com
-#      image URLs.
-#   6. Write manifest.json (note id, title, per-image sources).
-#
-# ASCII-only source.
+# Strategy (layered, each layer a fallback):
+#   L1. Manual one-hop redirect walk of the short link, collecting every URL
+#       and body. Extract noteId from the whole chain (login-wall pages carry
+#       the target discovery/item/<id> in redirectPath/next/location).
+#   L2. Fetch the SSR note page directly on xiaohongshu.com (explore/<id>,
+#       discovery/item/<id>) and parse window.__INITIAL_STATE__ ->
+#       note.noteDetailMap[id].note.imageList.
+#   L3. og:image meta from any fetched page.
+#   L4. Playwright headless Chromium: drive the short link / note page in a
+#       real browser (executes JS, follows client-side redirects, bypasses the
+#       naive bot checks that block raw HTTP). Scrape __INITIAL_STATE__ /
+#       <img> / og:image from the rendered DOM.
+#   L5. Regex scan of all collected HTML for xhscdn.com image URLs.
+# Then strip the CDN resize query (?imageView2/...) to fetch ORIGINAL bytes.
+# A diagnostic manifest.json is ALWAYS written (chain, noteId, previews) so the
+# run is never a black box.
 
 import json
 import os
@@ -40,9 +36,8 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 
 
 def base_headers(referer="https://www.xiaohongshu.com/"):
-    # random-ish webId/gid so the request looks like a real browser session
     def rnd(n):
-        return "".join(random.choices(string.hexdigits.lower()[:16], k=n))
+        return "".join(random.choices("0123456789abcdef", k=n))
     cookie = "webId=%s; gid=%s; abRequestId=%s" % (rnd(32), rnd(28), rnd(16))
     return {
         "User-Agent": UA,
@@ -60,7 +55,6 @@ def base_headers(referer="https://www.xiaohongshu.com/"):
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
-    """Stop urllib from auto-following 3xx so we can walk the chain ourselves."""
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         return None
 
@@ -69,14 +63,10 @@ NOFOLLOW = urllib.request.build_opener(NoRedirect)
 
 
 def fetch_no_follow(url, headers, timeout=45):
-    """GET without following redirects. Returns (code, body_bytes, location|None)."""
     req = urllib.request.Request(url, headers=headers)
     try:
         resp = NOFOLLOW.open(req, timeout=timeout)
-        code = resp.getcode()
-        body = resp.read()
-        loc = resp.headers.get("Location")
-        return code, body, loc
+        return resp.getcode(), resp.read(), resp.headers.get("Location")
     except urllib.error.HTTPError as e:
         body = b""
         try:
@@ -91,7 +81,6 @@ def fetch_no_follow(url, headers, timeout=45):
 
 
 def find_js_or_meta_redirect(html):
-    """Detect client-side redirects inside a body."""
     for pat in (
         r"location(?:\.href)?\s*=\s*['\"]([^'\"]+)['\"]",
         r"location\.replace\(\s*['\"]([^'\"]+)['\"]\s*\)",
@@ -109,7 +98,6 @@ def find_js_or_meta_redirect(html):
 
 
 def resolve_chain(start_url, max_hops=12):
-    """Walk redirects manually. Returns (chain_urls, [(url, html), ...])."""
     chain = [start_url]
     bodies = []
     cur = start_url
@@ -121,9 +109,7 @@ def resolve_chain(start_url, max_hops=12):
         code, body, loc = fetch_no_follow(cur, base_headers())
         html = body.decode("utf-8", errors="replace")
         bodies.append((cur, html))
-        nxt = loc
-        if not nxt:
-            nxt = find_js_or_meta_redirect(html)
+        nxt = loc or find_js_or_meta_redirect(html)
         if not nxt:
             break
         nxt = urllib.parse.urljoin(cur, nxt.strip())
@@ -138,30 +124,26 @@ NOTE_ID_PATTERNS = [
     r"/item/([A-Za-z0-9_-]{12,40})",
     r"/note/([A-Za-z0-9_-]{12,40})",
     r"[?&]noteId=([A-Za-z0-9_-]{12,40})",
-    r"[?&]id=([A-Za-z0-9_-]{12,40})",
+    r"[?&]source_note_id=([A-Za-z0-9_-]{12,40})",
     r"\"noteId\"\s*:\s*\"([A-Za-z0-9_-]{12,40})\"",
     r"\"source_note_id\"\s*:\s*\"([A-Za-z0-9_-]{12,40})\"",
-    r"noteId=([A-Za-z0-9_-]{12,40})",
 ]
 
 
 def extract_note_id(chain, bodies):
-    """Search the whole chain + all bodies for a noteId."""
     haystack = "\n".join(chain) + "\n"
-    for url, html in bodies:
+    for _, html in bodies:
         haystack += html + "\n"
     for pat in NOTE_ID_PATTERNS:
         m = re.search(pat, haystack, re.I)
         if m:
             nid = m.group(1)
-            # filter out obviously-not-id values like 'explore', 'item'
             if nid.lower() not in ("explore", "item", "discovery", "note"):
                 return nid
     return None
 
 
 def normalize_url(u):
-    """Drop the imageView resize query so the CDN serves the original."""
     if not u:
         return u
     u = u.strip().replace("\\/", "/").replace("&amp;", "&")
@@ -169,7 +151,6 @@ def normalize_url(u):
         u = "https:" + u
     if not u.startswith("http"):
         u = "https://" + u
-    # unescape unicode escapes that appear in JSON-embedded URLs
     try:
         u = u.encode("utf-8").decode("unicode_escape")
     except Exception:
@@ -188,7 +169,6 @@ def parse_initial_state(html):
     if not m:
         return None
     raw = m.group(1)
-    # bare `undefined` values are not valid JSON
     raw = re.sub(r"(?<=[:,\[])\s*undefined(?=\s*[,}\]])", " null", raw)
     raw = re.sub(r":\s*undefined(?=\s*[,}])", ": null", raw)
     try:
@@ -226,13 +206,10 @@ def images_from_state(state, note_id):
         cand = (img.get("urlDefault") or img.get("url")
                 or img.get("original") or img.get("urlPre") or "")
         if not cand and img.get("infoList"):
-            # pick the largest / non-watermark entry
-            best = ""
             for info in img["infoList"]:
                 iu = info.get("url") or ""
                 if iu:
-                    best = iu
-            cand = best
+                    cand = iu
         if cand:
             out.append(normalize_url(cand))
     return note_id, title, out
@@ -250,12 +227,10 @@ def og_image(html):
 def regex_images(*htmls):
     found = []
     for html in htmls:
-        for u in re.findall(
+        found += re.findall(
             r"https?://(?:sns-img-[\w-]+|ci|ci-bd|natalie|ci\.xiaohongshu)\.[\w.-]+/[^\s\"'<>\\]+",
-            html):
-            found.append(u)
-        for u in re.findall(r"https?://[\w.-]*xhscdn\.com/[^\s\"'<>\\]+", html):
-            found.append(u)
+            html)
+        found += re.findall(r"https?://[\w.-]*xhscdn\.com/[^\s\"'<>\\]+", html)
     seen = []
     for u in found:
         n = normalize_url(u)
@@ -265,7 +240,6 @@ def regex_images(*htmls):
 
 
 def fetch_note_html(note_id):
-    """Try several hosts/paths; return the HTML with the most promise."""
     candidates = [
         "https://www.xiaohongshu.com/explore/%s" % note_id,
         "https://www.xiaohongshu.com/discovery/item/%s" % note_id,
@@ -276,21 +250,120 @@ def fetch_note_html(note_id):
     best = None
     for url in candidates:
         print("   try note page: %s" % url)
-        # follow redirects this time (opener without NoRedirect) to land on the
-        # rendered page; but also capture chain via no-follow for diagnostics
         code, body, loc = fetch_no_follow(url, base_headers(referer=url))
         html = body.decode("utf-8", errors="replace")
-        print("      code=%d bytes=%d has_INITSTATE=%s has_imageList=%s loc=%s"
+        print("      code=%d bytes=%d INITSTATE=%s imageList=%s loc=%s"
               % (code, len(html),
-                 "window.__INITIAL_STATE__" in html,
-                 "imageList" in html,
-                 loc))
+                 "window.__INITIAL_STATE__" in html, "imageList" in html, loc))
         if "imageList" in html or "__INITIAL_STATE__" in html or "og:image" in html.lower():
-            if best is None or ("imageList" in html and "imageList" not in (best[1] if best else "")):
-                best = (url, html)
-        if best and "imageList" in best[1]:
-            break
+            best = (url, html)
+            if "imageList" in html:
+                break
     return best
+
+
+def extract_via_playwright(short_url, note_id_hint, all_html):
+    """Headless browser fallback. Returns (note_id, title, [urls])."""
+    try:
+        from playwright.sync_api import sync_playwright
+    except Exception as e:
+        sys.stderr.write("   playwright NOT installed: %s\n" % e)
+        return note_id_hint, "", []
+    urls = []
+    title = ""
+    note_id = note_id_hint
+    targets = [short_url]
+    if note_id_hint:
+        targets += [
+            "https://www.xiaohongshu.com/explore/%s" % note_id_hint,
+            "https://www.xiaohongshu.com/discovery/item/%s" % note_id_hint,
+            "https://www.rednote.com/discovery/item/%s" % note_id_hint,
+        ]
+    with sync_playwright() as p:
+        browser = p.chromium.launch(
+            headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
+        ctx = browser.new_context(
+            user_agent=UA, locale="zh-CN",
+            extra_http_headers={"Accept-Language": "zh-CN,zh;q=0.9"},
+            viewport={"width": 1440, "height": 900})
+        page = ctx.new_page()
+        for tgt in targets:
+            print("   playwright goto: %s" % tgt)
+            try:
+                page.goto(tgt, wait_until="domcontentloaded", timeout=60000)
+            except Exception as e:
+                sys.stderr.write("   goto err: %s\n" % e)
+                continue
+            try:
+                page.wait_for_load_state("networkidle", timeout=20000)
+            except Exception:
+                pass
+            final_url = page.url
+            print("      final url: %s" % final_url)
+            nid = extract_note_id([final_url], [(final_url, "")])
+            if nid:
+                note_id = nid
+            # __INITIAL_STATE__ via JSON.stringify (safe: undefined dropped)
+            st_json = None
+            try:
+                st_json = page.evaluate(
+                    "() => { try { return JSON.stringify(window.__INITIAL_STATE__); }"
+                    " catch(e){ return null; } }")
+            except Exception as e:
+                sys.stderr.write("   eval INITSTATE err: %s\n" % e)
+            if st_json:
+                try:
+                    st = json.loads(st_json)
+                    nid, ttl, imgs = images_from_state(st, note_id)
+                    if nid:
+                        note_id = nid
+                    if ttl:
+                        title = ttl
+                    if imgs:
+                        urls = imgs
+                        print("      playwright __INITIAL_STATE__ images: %d"
+                              % len(imgs))
+                except Exception as e:
+                    sys.stderr.write("   state parse err: %s\n" % e)
+            if not urls:
+                # scrape rendered <img> srcs + srcsets
+                try:
+                    srcs = page.evaluate(
+                        "() => { const s=[]; "
+                        "document.querySelectorAll('img').forEach(i=>{ "
+                        "if(i.src)s.push(i.src); "
+                        "if(i.srcset)i.srcset.split(',').forEach(p=>s.push(p.trim().split(' ')[0])); "
+                        "}); return s; }")
+                    cand = [normalize_url(s) for s in srcs
+                            if ("xhscdn" in s or "xiaohongshu" in s)
+                            and ("imageView" in s or "/image/" in s
+                                 or s.lower().endswith((".jpg", ".jpeg", ".png", ".webp")))]
+                    # keep originals only (strip resize query already done)
+                    cand = list(dict.fromkeys(cand))
+                    if cand:
+                        urls = cand
+                        print("      playwright <img> images: %d" % len(cand))
+                except Exception as e:
+                    sys.stderr.write("   img scrape err: %s\n" % e)
+            if not urls:
+                try:
+                    og = page.evaluate(
+                        "() => { const m=document.querySelector('meta[property=\"og:image\"]');"
+                        " return m?m.content:null; }")
+                    if og:
+                        urls = [normalize_url(og)]
+                        print("      playwright og:image: %s" % og)
+                except Exception:
+                    pass
+            if urls:
+                break
+        # also dump rendered HTML head into all_html for the regex fallback
+        try:
+            all_html.append(page.content())
+        except Exception:
+            pass
+        browser.close()
+    return note_id, title, urls
 
 
 def main():
@@ -301,24 +374,21 @@ def main():
         return 2
     os.makedirs(out_dir, exist_ok=True)
 
-    print("== STEP 1: resolve share link: %s" % share_url)
+    print("== L1: resolve share link: %s" % share_url)
     chain, bodies = resolve_chain(share_url)
-    print("   redirect chain (%d hops):" % len(chain))
+    print("   chain (%d hops):" % len(chain))
     for c in chain:
         print("     - %s" % c)
 
-    print("== STEP 2: extract noteId")
+    print("== L1b: extract noteId")
     note_id = extract_note_id(chain, bodies)
     print("   note_id = %s" % note_id)
 
-    # gather all html we already have
     all_html = [h for _, h in bodies]
-
     urls = []
     title = ""
 
-    # 3a. try __INITIAL_STATE__ from any body we already fetched (short link may
-    #     have landed on a page that embeds it)
+    # L1c: __INITIAL_STATE__ from any chain body
     for html in all_html:
         st = parse_initial_state(html)
         if st:
@@ -329,13 +399,12 @@ def main():
                 title = ttl
             if imgs:
                 urls = imgs
-                print("   images from __INITIAL_STATE__ in chain body: %d"
-                      % len(imgs))
+                print("   L1c images from chain __INITIAL_STATE__: %d" % len(imgs))
                 break
 
-    # 3b. if still nothing, fetch the note page directly by noteId
+    # L2: note page by noteId
     if not urls and note_id:
-        print("== STEP 3: fetch note page by noteId")
+        print("== L2: fetch note page by noteId")
         best = fetch_note_html(note_id)
         if best:
             nurl, nhtml = best
@@ -349,44 +418,51 @@ def main():
                     title = ttl
                 if imgs:
                     urls = imgs
-                    print("   images from note page __INITIAL_STATE__: %d"
-                          % len(imgs))
+                    print("   L2 images from note page __INITIAL_STATE__: %d" % len(imgs))
             if not urls:
                 og = og_image(nhtml)
                 if og:
                     urls = [og]
-                    print("   using og:image fallback: %s" % og)
+                    print("   L3 og:image: %s" % og)
 
-    # 3c. last resort: regex scan everything
+    # L4: Playwright fallback
     if not urls:
-        print("== STEP 4: regex fallback across all collected HTML")
-        urls = regex_images(*all_html)
-        print("   regex images: %d" % len(urls))
+        print("== L4: Playwright headless fallback")
+        try:
+            nid, ttl, imgs = extract_via_playwright(share_url, note_id, all_html)
+            if nid:
+                note_id = nid
+            if ttl:
+                title = ttl
+            if imgs:
+                urls = imgs
+                print("   L4 playwright images: %d" % len(imgs))
+        except Exception as e:
+            sys.stderr.write("   playwright fallback crashed: %s\n" % e)
 
-    # de-dupe, keep order
+    # L5: regex scan everything
+    if not urls:
+        print("== L5: regex fallback across all collected HTML")
+        urls = regex_images(*all_html)
+        print("   L5 regex images: %d" % len(urls))
+
     urls = list(dict.fromkeys(urls))
     print("   TOTAL images found: %d" % len(urls))
 
     if not urls:
         sys.stderr.write("ERROR: no images extracted.\n")
-        for url, html in bodies[:3]:
-            sys.stderr.write("---- body @ %s (first 1200 chars) ----\n"
-                             % url)
-            sys.stderr.write(html[:1200] + "\n")
-        # write a diagnostic manifest so the run isn't a black box
+        for url, html in bodies[:4]:
+            sys.stderr.write("---- body @ %s (first 1500) ----\n" % url)
+            sys.stderr.write(html[:1500] + "\n")
         with open(os.path.join(out_dir, "manifest.json"), "w", encoding="utf-8") as f:
             json.dump({
-                "share_url": share_url,
-                "chain": chain,
-                "note_id": note_id,
-                "title": title,
-                "image_count": 0,
-                "images": [],
+                "share_url": share_url, "chain": chain, "note_id": note_id,
+                "title": title, "image_count": 0, "images": [],
                 "bodies_preview": [{"url": u, "head": h[:3000]} for u, h in bodies[:6]],
             }, f, ensure_ascii=False, indent=2)
         return 3
 
-    print("== STEP 5: download originals")
+    print("== download originals")
     saved = []
     for i, u in enumerate(urls, 1):
         ext = ".jpg"
@@ -401,8 +477,7 @@ def main():
         try:
             dcode, dbody, _ = fetch_no_follow(
                 u, base_headers(referer="https://www.xiaohongshu.com/"))
-            if dcode and dcode >= 400 or not dbody:
-                # retry with a image Accept header
+            if (dcode and dcode >= 400) or not dbody:
                 ih = base_headers(referer="https://www.xiaohongshu.com/")
                 ih["Accept"] = "image/avif,image/webp,image/*,*/*;q=0.8"
                 ih["Sec-Fetch-Dest"] = "image"
@@ -417,12 +492,8 @@ def main():
             sys.stderr.write("   FAIL %s: %s\n" % (u, e))
 
     manifest = {
-        "share_url": share_url,
-        "chain": chain,
-        "note_id": note_id,
-        "title": title,
-        "image_count": len(saved),
-        "images": saved,
+        "share_url": share_url, "chain": chain, "note_id": note_id,
+        "title": title, "image_count": len(saved), "images": saved,
     }
     with open(os.path.join(out_dir, "manifest.json"), "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
