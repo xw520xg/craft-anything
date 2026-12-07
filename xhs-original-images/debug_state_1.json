@@ -1,0 +1,258 @@
+{
+ "global": {
+  "appSettings": {
+   "enableShareDpId": true,
+   "fakeModalPercent": 0.02,
+   "fakeModalWhiteList": [],
+   "noteShareCardWhiteList": [],
+   "topicTypeAllowList": [
+    "ugc",
+    "rednote",
+    "cash"
+   ],
+   "launchAppConfig": "{\n  \"dslVersion\": 1,\n  \"strategies\": {\n    \"launchApp\": {\n      \"android\": {\n        \"wechat\": [\n          \"wxopentag\",\n          \"tencentAppStore\"\n        ],\n        \"qqclient\": [\n          \"tencentAppStore\"\n        ],\n        \"qqbrowser\": [\n          \"urlschema\",\n          \"jumpinstallurl\"\n        ],\n        \"weibo\": [\n          \"urlschema\",\n          \"jumpinstallurl\"\n        ],\n        \"sogou\": [\n          \"urlschema\",\n          \"jumpinstallurl\"\n        ],\n        \"uc\": [\n          \"urlschema\",\n          \"jumpinstallurl\"\n        ],\n        \"other\": [\n          \"urlschema\",\n          \"jumpinstallurl\"\n        ]\n      },\n      \"ios\": {\n        \"wechat\": [\n          \"wxopentag\",\n          \"universallink\"\n        ],\n        \"qqclient\": [\n          \"urlschemataga\"\n        ],\n        \"weibo\": [\n          \"urlschema\",\n          \"jumpinstallurl\"\n        ],\n        \"sogou\": [\n          \"urlschema\",\n          \"jumpinstallurl\"\n        ],\n        \"qqbrowser\": [\n          \"urlschema\",\n          \"jumpinstallurl\"\n        ],\n        \"uc\": [\n          \"urlschema\",\n          \"jumpinstallurl\"\n        ],\n        \"other\": [\n          \"universallink\"\n        ]\n      },\n      \"harmonyos\": {\n        \"harmonyos\": [\n          \"universallink\"\n        ],\n        \"wechat\": [\n          \"universallink\"\n        ],\n        \"qqclient\": [\n          \"universallink\"\n        ],\n        \"weibo\": [\n          \"universallink\"\n        ],\n        \"sogou\": [\n          \"universallink\"\n        ],\n        \"qqbrowser\": [\n          \"universallink\"\n        ],\n        \"uc\": [\n          \"universallink\"\n        ],\n        \"other\": [\n          \"universallink\"\n        ]\n      },\n      \"other\": {\n        \"wechat\": [\n          \"wxopentag\",\n          \"tencentAppStore\"\n        ],\n        \"qqclient\": [\n          \"tencentAppStore\"\n        ],\n        \"weibo\": [\n          \"urlschema\",\n          \"jumpinstallurl\"\n        ],\n        \"sogou\": [\n          \"urlschema\",\n          \"jumpinstallurl\"\n        ],\n        \"qqbrowser\": [\n          \"urlschema\",\n          \"jumpinstallurl\"\n        ],\n        \"uc\": [\n          \"urlschema\",\n          \"jumpinstallurl\"\n        ],\n        \"other\": [\n          \"urlschema\",\n          \"jumpinstallurl\"\n        ]\n      }\n    }\n  }\n}",
+   "noteBackProfile": true,
+   "cacheLimit": 100001,
+   "playLaunch": "enable",
+   "jsAssetsList": null,
+   "scrollLaunchAppPercent": null,
+   "xhsRealIp": "",
+   "userNotPreLoad": [
+    "6883c078000000001e0095de",
+    "678867e7000000000801f9fa",
+    "623c763b000000001000b5e7",
+    "621b5446000000001000f525",
+    "5f0a7dfb0000000001007eaa",
+    "5b17cb8bb1da146e8bb5941c",
+    "6a169d45000000000103f004",
+    "6a169c87000000000103f005",
+    "686bbb0c000000001d035b2e",
+    "59b3829850c4b4197d115edf",
+    "6a212ef4000000000103ec00"
+   ],
+   "enableWriteShareCode": true,
+   "shareCodeNewFormat": {
+    "channels": [],
+    "all": false
+   },
+   "disabledAutoLaunchXhsChannelBiz": [
+    "oppo_breeno",
+    "oppo_negative_one_screen",
+    "shengtai_scenecoop_oppofuyiping_laxinlahuo",
+    "shengtai_scenecoop_honorfuyiping_xinhuihuo",
+    "shengtai_scenecoop_huawei_searchAPI",
+    "shengtai_scenecoop_honorfuyiping_xinhuihuo",
+    "app_wind_no_jump"
+   ],
+   "enableIdleLaunch": false,
+   "enableVideoPlayingLaunch": false,
+   "enableAiRiskTip": true,
+   "relatedFeedLoadStrategy": "await",
+   "floatingWidget": "{\n  \"imgUrl\": \"\",\n  \"link\": \"xhsdiscover://webview/fe.xiaohongshu.com/ditto/vincent/aa66670b592045bda22151bb91020ff7?naviHidden=yes&fullscreen=true&source=h5_share_widget\",\n  \"retireNoClickSeconds\": 259200,\n  \"suppressSeconds\": 604800\n}",
+   "disableDeviceScoreReport": false,
+   "deviceScoreTierLowMax": null,
+   "deviceScoreTierHighMin": null,
+   "deviceScoreReportSample": null,
+   "pcWorldCupH5Home": "https://ditto.xiaohongshu.net/ditto/vincent/2ce6ff1a797e4982b4000a160bd250f1?naviHidden=yes&fullscreen=true&source=xhs_pc",
+   "pcWorldCupH5Fixtures": "https://fe.xiaohongshu.com/ditto/vincent/dc7eae39ff8c403daaad498dcacd1c47?naviHidden=yes&fullscreen=true&source=xhs_pc",
+   "pcWorldCupH5Preview": "https://fe.xiaohongshu.com/ditto/vincent/3579f63a9d614b3bb94425997dbcd19d?naviHidden=yes&fullscreen=true&source=xhs_pc"
+  },
+  "shareDpId": null,
+  "visitMobileFromAndroidWxGuide": false,
+  "androidWxWebId": "",
+  "shareContext": null,
+  "supportWebp": false,
+  "acceptLanguageFromHeader": "*",
+  "language": "*",
+  "cityPullConfig": null,
+  "cityPullConfigLoaded": false
+ },
+ "fakeModal": {
+  "fakeModalVisible": false,
+  "modalAppendParams": {
+   "source": "",
+   "deeplink": ""
+  },
+  "enableFakeModal": false,
+  "launchSuccessCallback": null
+ },
+ "noteData": {
+  "routeQuery": {
+   "xsec_source": "app_share",
+   "xsec_token": "CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo="
+  },
+  "data": {},
+  "config": {
+   "articleExpand": false
+  },
+  "flags": "",
+  "serverFlags": "",
+  "initializedLaunchOpenAppTag": [],
+  "openTagMetaData": {},
+  "collectionData": {
+   "id": "",
+   "name": "",
+   "desc": "",
+   "noteNum": 0,
+   "paid": false,
+   "totalEpisodes": 0,
+   "deeplink": "xhsdiscover://home/explore",
+   "userInfo": {
+    "nickName": "",
+    "avatarUrl": ""
+   },
+   "type": 0,
+   "shareInfo": {
+    "shareDesc": "",
+    "shareImage": "",
+    "shareLink": "",
+    "stareTitle": ""
+   },
+   "noteList": [],
+   "error": {
+    "msg": "",
+    "status": 200
+   }
+  },
+  "realUserId": "",
+  "hasError": false,
+  "expGroups": "",
+  "hotlistData": [],
+  "errorNoteData": {
+   "noteData": {},
+   "userNotes": [],
+   "showLaunchAppModal": false,
+   "show": false,
+   "routeQuery": {
+    "code": "200"
+   },
+   "launchAppModalParams": {
+    "source": "",
+    "deeplink": ""
+   }
+  },
+  "normalNotePreloadData": {},
+  "widgetSceneMap": {}
+ },
+ "expFlags": {
+  "flags": "",
+  "serverFlags": "",
+  "expGroups": ""
+ },
+ "profile": {
+  "userInfo": {
+   "follows": "-",
+   "fans": "-",
+   "likeAndCollect": "-",
+   "nickname": "",
+   "images": "",
+   "bannerImage": "",
+   "desc": "",
+   "redId": "",
+   "id": "",
+   "tags": [],
+   "tabs": [
+    {
+     "id": "note",
+     "name": "笔记",
+     "public": true,
+     "visible": true
+    }
+   ],
+   "collectionList": [],
+   "userAccountStatus": null,
+   "userPageWidgetsInfo": {
+    "normalWidgetList": [],
+    "shopWidgetList": []
+   }
+  },
+  "noteCollectionList": [],
+  "noteData": [],
+  "notePage": 1,
+  "categoryInfo": [],
+  "sortType": [],
+  "goodsCardList": [],
+  "tab": "note",
+  "activeTab": "0",
+  "showBottomBar": true,
+  "canShowExpand": false,
+  "jumpBackLink": ""
+ },
+ "notFoundPage": {
+  "noteType": "normal"
+ },
+ "home": {
+  "video": {
+   "src": "https://fe-video-qc.xhscdn.com/fe-platform/8a2a0f74a2ea349486a2e2377f35d43497b8692d.mp4",
+   "videoFullScreen": true,
+   "width": "100%",
+   "poster": "https://picasso-static.xiaohongshu.com/fe-platform/24ab2e64bdbb79f1fee32dbe5bd35a17f3a53d9d.png"
+  },
+  "showBottomBar": false,
+  "category": {
+   "name": "推荐",
+   "oid": "recommend"
+  },
+  "banners": [],
+  "filters": [
+   {
+    "name": "推荐",
+    "oid": "recommend"
+   },
+   {
+    "name": "时尚",
+    "oid": "fasion"
+   },
+   {
+    "name": "美妆",
+    "oid": "cosmetics"
+   },
+   {
+    "name": "美食",
+    "oid": "food"
+   },
+   {
+    "name": "运动",
+    "oid": "sport"
+   },
+   {
+    "name": "影音",
+    "oid": "media"
+   },
+   {
+    "name": "旅行",
+    "oid": "travel"
+   },
+   {
+    "name": "居家",
+    "oid": "home"
+   },
+   {
+    "name": "母婴",
+    "oid": "babycare"
+   },
+   {
+    "name": "读书",
+    "oid": "books"
+   },
+   {
+    "name": "数码",
+    "oid": "digital"
+   },
+   {
+    "name": "时尚男士",
+    "oid": "mens_fasion"
+   }
+  ],
+  "page": 1,
+  "notes": [],
+  "pages": [],
+  "isOver": true,
+  "scrollBusy": false,
+  "arrowIcon": "arrow-right",
+  "currentTabIndex": 0,
+  "currentUser": {},
+  "isGray": false,
+  "filterName": ""
+ }
+}

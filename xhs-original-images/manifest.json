@@ -10,134 +10,19 @@
   "xsec_token": "CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
   "xsec_source": "app_share",
   "title": "",
-  "image_count": 5,
+  "image_count": 1,
   "images": [
     {
       "index": 1,
-      "file": "xhs_6af41c6b000000002b03d43f_01.jpg",
-      "size": 1157,
-      "http": 200,
-      "source_url": "https://ci.xiaohongshu.com/209f8cef-ad50-4299-8e5f-500fc0210353"
-    },
-    {
-      "index": 2,
-      "file": "xhs_6af41c6b000000002b03d43f_02.jpg",
-      "size": 419288,
-      "http": 200,
-      "source_url": "https://fe-static.xhscdn.com/formula-static/ranchi/public/css/allStyle.3757a26.css"
-    },
-    {
-      "index": 3,
-      "file": "xhs_6af41c6b000000002b03d43f_03.jpg",
-      "size": 8463,
-      "http": 200,
-      "source_url": "https://fe-static.xhscdn.com/formula-static/ranchi/public/js/runtime.764221d.js"
-    },
-    {
-      "index": 4,
-      "file": "xhs_6af41c6b000000002b03d43f_04.jpg",
-      "size": 2701203,
-      "http": 200,
-      "source_url": "https://fe-static.xhscdn.com/formula-static/ranchi/public/js/vendor.10c8ced.js"
-    },
-    {
-      "index": 5,
-      "file": "xhs_6af41c6b000000002b03d43f_05.jpg",
-      "size": 456890,
-      "http": 200,
-      "source_url": "https://fe-static.xhscdn.com/formula-static/ranchi/public/js/main.51784dc.js"
+      "file": "xhs_6af41c6b000000002b03d43f_01.png",
+      "size": 304,
+      "http": 403,
+      "source_url": "https://fe-s10.rednotecdn.com/rednotelogo.png"
     }
   ],
   "exit_code": 0,
+  "used_layer": "L4-playwright",
   "fetch_attempts": [
-    {
-      "url": "https://www.xiaohongshu.com/discovery/item/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
-      "ua": "googlebot",
-      "code": 302,
-      "bytes": 170,
-      "redirect": "https://www.rednote.com/discovery/item/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
-      "has_state": false,
-      "has_imageList": false,
-      "has_og_image": false,
-      "head": "<a href=\"https://www.rednote.com/discovery/item/6af41c6b000000002b03d43f?xsec_source=app_share&amp;xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=\">Found</a>.\n\n"
-    },
-    {
-      "url": "https://www.xiaohongshu.com/discovery/item/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
-      "ua": "googlebot-smartphone",
-      "code": 302,
-      "bytes": 170,
-      "redirect": "https://www.rednote.com/discovery/item/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
-      "has_state": false,
-      "has_imageList": false,
-      "has_og_image": false,
-      "head": "<a href=\"https://www.rednote.com/discovery/item/6af41c6b000000002b03d43f?xsec_source=app_share&amp;xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=\">Found</a>.\n\n"
-    },
-    {
-      "url": "https://www.xiaohongshu.com/discovery/item/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
-      "ua": "bingbot",
-      "code": 302,
-      "bytes": 170,
-      "redirect": "https://www.rednote.com/discovery/item/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
-      "has_state": false,
-      "has_imageList": false,
-      "has_og_image": false,
-      "head": "<a href=\"https://www.rednote.com/discovery/item/6af41c6b000000002b03d43f?xsec_source=app_share&amp;xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=\">Found</a>.\n\n"
-    },
-    {
-      "url": "https://www.xiaohongshu.com/discovery/item/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
-      "ua": "chrome",
-      "code": 302,
-      "bytes": 170,
-      "redirect": "https://www.rednote.com/discovery/item/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
-      "has_state": false,
-      "has_imageList": false,
-      "has_og_image": false,
-      "head": "<a href=\"https://www.rednote.com/discovery/item/6af41c6b000000002b03d43f?xsec_source=app_share&amp;xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=\">Found</a>.\n\n"
-    },
-    {
-      "url": "https://www.xiaohongshu.com/explore/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
-      "ua": "googlebot",
-      "code": 302,
-      "bytes": 163,
-      "redirect": "https://www.rednote.com/explore/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
-      "has_state": false,
-      "has_imageList": false,
-      "has_og_image": false,
-      "head": "<a href=\"https://www.rednote.com/explore/6af41c6b000000002b03d43f?xsec_source=app_share&amp;xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=\">Found</a>.\n\n"
-    },
-    {
-      "url": "https://www.xiaohongshu.com/explore/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
-      "ua": "googlebot-smartphone",
-      "code": 302,
-      "bytes": 163,
-      "redirect": "https://www.rednote.com/explore/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
-      "has_state": false,
-      "has_imageList": false,
-      "has_og_image": false,
-      "head": "<a href=\"https://www.rednote.com/explore/6af41c6b000000002b03d43f?xsec_source=app_share&amp;xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=\">Found</a>.\n\n"
-    },
-    {
-      "url": "https://www.xiaohongshu.com/explore/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
-      "ua": "bingbot",
-      "code": 302,
-      "bytes": 163,
-      "redirect": "https://www.rednote.com/explore/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
-      "has_state": false,
-      "has_imageList": false,
-      "has_og_image": false,
-      "head": "<a href=\"https://www.rednote.com/explore/6af41c6b000000002b03d43f?xsec_source=app_share&amp;xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=\">Found</a>.\n\n"
-    },
-    {
-      "url": "https://www.xiaohongshu.com/explore/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
-      "ua": "chrome",
-      "code": 302,
-      "bytes": 163,
-      "redirect": "https://www.rednote.com/explore/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
-      "has_state": false,
-      "has_imageList": false,
-      "has_og_image": false,
-      "head": "<a href=\"https://www.rednote.com/explore/6af41c6b000000002b03d43f?xsec_source=app_share&amp;xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=\">Found</a>.\n\n"
-    },
     {
       "url": "https://www.xiaohongshu.com/item/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
       "ua": "googlebot",
@@ -145,8 +30,7 @@
       "bytes": 283,
       "redirect": "/404?source=/item/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
       "has_state": false,
-      "has_imageList": false,
-      "has_og_image": false,
+      "state_summary": null,
       "head": "Redirecting to <a href=\"/404?source=/item/6af41c6b000000002b03d43f?xsec_source=app_share&amp;xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=\">/404?source=/item/6af41c6b000000002b03d43f?xsec_source=app_share&amp;xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=</a>."
     },
     {
@@ -156,9 +40,21 @@
       "bytes": 25396,
       "redirect": null,
       "has_state": true,
-      "has_imageList": false,
-      "has_og_image": false,
-      "head": "<!doctype html><html><script formula-runtime >function e(e){for(var r=1;r<arguments.length;r++){var t=null!=arguments[r]?arguments[r]:{},n=Object.keys(t);\"function\"==typeof Object.getOwnPropertySymbols&&(n=n.concat(Object.getOwnPropertySymbols(t).filter(function(e){return Object.getOwnPropertyDescriptor(t,e).enumerable}))),n.forEach(function(r){var n;n=t[r],r in e?Object.defineProperty(e,r,{value:n,enumerable:!0,configurable:!0,writable:!0}):e[r]=n})}return e}function r(e,r){return r=null!=r?r:{},Object.getOwnPropertyDescriptors?Object.defineProperties(e,Object.getOwnPropertyDescriptors(r)):(function(e,r){var t=Object.keys(e);if(Object.getOwnPropertySymbols){var n=Object.getOwnPropertySymbols(e);t.push.apply(t,n)}return t})(Object(r)).forEach(function(t){Object.defineProperty(e,t,Object.getOwnPropertyDescriptor(r,t))}),e}var t,n,a,o=function(t){var n=\"3.26.10\",a=\"ranchi\",o=\"4.8.9\";return r(e({},t),{context_artifactName:\"formula\",context_artifactVersion:n||\"unknown\",measurement_data:r(e({},t.measurement_data),{packageName:a||\"unknown\",packageVersion:o||\"unknown\"})})},i=function(){if(\"undefined\"!=typeof window){var e,r,t=null===(e=window.eaglet)||void 0===e?void 0:e.push;return t||(t"
+      "state_summary": {
+        "top": [
+          "global",
+          "fakeModal",
+          "noteData",
+          "expFlags",
+          "profile",
+          "notFoundPage",
+          "home"
+        ],
+        "note": "NoneType",
+        "noteDetailMap_err": "'note'",
+        "deep_image_count": 0
+      },
+      "head": "<!doctype html><html><script formula-runtime >function e(e){for(var r=1;r<arguments.length;r++){var t=null!=arguments[r]?arguments[r]:{},n=Object.keys(t);\"function\"==typeof Object.getOwnPropertySymbols&&(n=n.concat(Object.getOwnPropertySymbols(t).filter(function(e){return Object.getOwnPropertyDescriptor(t,e).enumerable}))),n.forEach(function(r){var n;n=t[r],r in e?Object.defineProperty(e,r,{value:n,enumerable:!0,configurable:!0,writable:!0}):e[r]=n})}return e}function r(e,r){return r=null!=r?r:{},Object.getOwnPropertyDescriptors?Object.defineProperties(e,Object.getOwnPropertyDescriptors(r)):(function(e,r){var t=Object.keys(e);if(Object.getOwnPropertySymbols){var n=Object.getOwnPropertySymbols(e);t.push.apply(t,n)}return t})(Object(r)).forEach(function(t){Object.defineProperty(e,t,Object.getOwnPropertyDescriptor(r,t))}),e}var t,n,a,o=function(t){var n=\"3.26.10\",a=\"ranchi\",o=\"4.8.9\";return r(e({},t),{context_artifactName:\"formula\",context_artifactVersion:n||\"unknown\",measurement_data:r(e({},t.measurement_data),{packageName:a||\"unknown\",packageVersion:o||\"unknown\"})})},i=function(){if(\"undefined\"!=typeof window){var e,r,t=null===(e=window.eaglet)||void 0===e?void 0:e.push;return t||(t=null===(r=window.insight)||void 0===r?void 0:r.push),t?function(e){return t(o(e),\"ApmXrayTracker\")}:void 0}},c=\"FORMULA_ASSETS_LOAD_ERROR\",u=function(){var e=localStorage.getItem(c);return e?JSON.parse(e):[]};function s(e){try{var r=i();if(r)r(e);else{var t=u();if(t.length>=1e3)return;t.push(e),loc"
     },
     {
       "url": "https://www.xiaohongshu.com/item/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
@@ -167,8 +63,7 @@
       "bytes": 283,
       "redirect": "/404?source=/item/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
       "has_state": false,
-      "has_imageList": false,
-      "has_og_image": false,
+      "state_summary": null,
       "head": "Redirecting to <a href=\"/404?source=/item/6af41c6b000000002b03d43f?xsec_source=app_share&amp;xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=\">/404?source=/item/6af41c6b000000002b03d43f?xsec_source=app_share&amp;xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=</a>."
     },
     {
@@ -178,9 +73,88 @@
       "bytes": 283,
       "redirect": "/404?source=/item/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
       "has_state": false,
-      "has_imageList": false,
-      "has_og_image": false,
+      "state_summary": null,
       "head": "Redirecting to <a href=\"/404?source=/item/6af41c6b000000002b03d43f?xsec_source=app_share&amp;xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=\">/404?source=/item/6af41c6b000000002b03d43f?xsec_source=app_share&amp;xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=</a>."
+    },
+    {
+      "url": "https://www.xiaohongshu.com/discovery/item/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
+      "ua": "googlebot",
+      "code": 302,
+      "bytes": 170,
+      "redirect": "https://www.rednote.com/discovery/item/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
+      "has_state": false,
+      "state_summary": null,
+      "head": "<a href=\"https://www.rednote.com/discovery/item/6af41c6b000000002b03d43f?xsec_source=app_share&amp;xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=\">Found</a>.\n\n"
+    },
+    {
+      "url": "https://www.xiaohongshu.com/discovery/item/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
+      "ua": "googlebot-smartphone",
+      "code": 302,
+      "bytes": 170,
+      "redirect": "https://www.rednote.com/discovery/item/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
+      "has_state": false,
+      "state_summary": null,
+      "head": "<a href=\"https://www.rednote.com/discovery/item/6af41c6b000000002b03d43f?xsec_source=app_share&amp;xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=\">Found</a>.\n\n"
+    },
+    {
+      "url": "https://www.xiaohongshu.com/discovery/item/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
+      "ua": "bingbot",
+      "code": 302,
+      "bytes": 170,
+      "redirect": "https://www.rednote.com/discovery/item/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
+      "has_state": false,
+      "state_summary": null,
+      "head": "<a href=\"https://www.rednote.com/discovery/item/6af41c6b000000002b03d43f?xsec_source=app_share&amp;xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=\">Found</a>.\n\n"
+    },
+    {
+      "url": "https://www.xiaohongshu.com/discovery/item/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
+      "ua": "chrome",
+      "code": 302,
+      "bytes": 170,
+      "redirect": "https://www.rednote.com/discovery/item/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
+      "has_state": false,
+      "state_summary": null,
+      "head": "<a href=\"https://www.rednote.com/discovery/item/6af41c6b000000002b03d43f?xsec_source=app_share&amp;xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=\">Found</a>.\n\n"
+    },
+    {
+      "url": "https://www.xiaohongshu.com/explore/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
+      "ua": "googlebot",
+      "code": 302,
+      "bytes": 163,
+      "redirect": "https://www.rednote.com/explore/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
+      "has_state": false,
+      "state_summary": null,
+      "head": "<a href=\"https://www.rednote.com/explore/6af41c6b000000002b03d43f?xsec_source=app_share&amp;xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=\">Found</a>.\n\n"
+    },
+    {
+      "url": "https://www.xiaohongshu.com/explore/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
+      "ua": "googlebot-smartphone",
+      "code": 302,
+      "bytes": 163,
+      "redirect": "https://www.rednote.com/explore/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
+      "has_state": false,
+      "state_summary": null,
+      "head": "<a href=\"https://www.rednote.com/explore/6af41c6b000000002b03d43f?xsec_source=app_share&amp;xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=\">Found</a>.\n\n"
+    },
+    {
+      "url": "https://www.xiaohongshu.com/explore/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
+      "ua": "bingbot",
+      "code": 302,
+      "bytes": 163,
+      "redirect": "https://www.rednote.com/explore/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
+      "has_state": false,
+      "state_summary": null,
+      "head": "<a href=\"https://www.rednote.com/explore/6af41c6b000000002b03d43f?xsec_source=app_share&amp;xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=\">Found</a>.\n\n"
+    },
+    {
+      "url": "https://www.xiaohongshu.com/explore/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
+      "ua": "chrome",
+      "code": 302,
+      "bytes": 163,
+      "redirect": "https://www.rednote.com/explore/6af41c6b000000002b03d43f?xsec_source=app_share&xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=",
+      "has_state": false,
+      "state_summary": null,
+      "head": "<a href=\"https://www.rednote.com/explore/6af41c6b000000002b03d43f?xsec_source=app_share&amp;xsec_token=CBmjAsiRkEwbCaIV1boW3vFThofrhfYKF89MPJRCfodIo=\">Found</a>.\n\n"
     }
   ],
   "bodies_preview": [
