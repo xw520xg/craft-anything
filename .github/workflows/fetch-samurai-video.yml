@@ -3,12 +3,13 @@ on:
   push:
     paths: ['.github/workflows/fetch-samurai-video.yml']
 permissions:
-  contents: read
+  contents: write
 jobs:
   fetch:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -19,14 +20,23 @@ jobs:
           mkdir -p result/frames
           python -m pip install -q -U yt-dlp gdown
           # The creator's public download link, listed in the video's description.
-          gdown 'https://drive.google.com/uc?id=12XNYs6y2MzD5ekyGxJzrZ9F2h7nGa6fd' -O result/creator-download || true
+          gdown 'https://drive.google.com/uc?id=12XNYs6y2MzD5ekyGxJzrZ9F2h7nGa6fd' -O result/creator-download > result/gdown.log 2>&1 || true
           if ! ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 result/creator-download > result/probe.txt 2>&1; then
             rm -f result/creator-download
-            yt-dlp --no-playlist -f 'best[ext=mp4]/best' -o 'result/youtube.%(ext)s' 'https://www.youtube.com/watch?v=9OHzW1ZPZnM' || true
+            yt-dlp --no-playlist -f 'best[ext=mp4]/best' -o 'result/youtube.%(ext)s' 'https://www.youtube.com/watch?v=9OHzW1ZPZnM' > result/ytdlp.log 2>&1 || true
           fi
           video=$(find result -maxdepth 1 -type f \( -name 'creator-download' -o -name 'youtube.mp4' -o -name 'youtube.webm' -o -name 'youtube.mkv' \) | head -1)
           if [ -z "$video" ] || ! ffprobe -v error -select_streams v:0 -show_entries stream=width,height -show_entries format=duration -of json "$video" > result/probe.json; then echo 'No valid video' > result/failure.txt; exit 0; fi
           for i in $(seq 0 9); do ffmpeg -hide_banner -loglevel error -ss "$i" -i "$video" -frames:v 1 -q:v 2 "result/frames/frame_$(printf '%02d' "$i").jpg" || true; done
+      - name: Commit diagnostic results to this branch
+        if: always()
+        run: |
+          mkdir -p youtube-diagnostics
+          cp result/*.log result/*.txt youtube-diagnostics/ 2>/dev/null || true
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add youtube-diagnostics
+          git diff --cached --quiet || (git commit -m 'Record video download diagnostics' && git push origin HEAD:${GITHUB_REF_NAME})
       - uses: actions/upload-artifact@v4
         if: always()
         with:
