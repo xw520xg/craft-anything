@@ -1,1 +1,1 @@
-/home/runner/work/_temp/f71902b0-1589-46d3-892a-fc1a16e96f16.sh: line 8: ffprobe: command not found
+3840,2160

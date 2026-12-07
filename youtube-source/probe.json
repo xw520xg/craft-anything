@@ -1,0 +1,17 @@
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "width": 3840,
+            "height": 2160
+        }
+    ],
+    "format": {
+        "duration": "12.500000"
+    }
+}
