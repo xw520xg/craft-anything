@@ -382,7 +382,7 @@ def main():
                 "title": title,
                 "image_count": 0,
                 "images": [],
-                "bodies_preview": [{"url": u, "head": h[:600]} for u, h in bodies[:3]],
+                "bodies_preview": [{"url": u, "head": h[:3000]} for u, h in bodies[:6]],
             }, f, ensure_ascii=False, indent=2)
         return 3
 

@@ -63,6 +63,7 @@ jobs:
 
       - name: Fetch original images
         id: fetch
+        continue-on-error: true
         run: |
           set -euo pipefail
           python3 scripts/fetch_xhs_original.py "${{ steps.in.outputs.share_url }}" "${{ steps.in.outputs.out_dir }}"
@@ -73,6 +74,7 @@ jobs:
           ls -la "${{ steps.in.outputs.out_dir }}"
 
       - name: Commit originals
+        if: steps.fetch.outcome == 'success' && steps.fetch.outputs.count != '0'
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -86,6 +88,7 @@ jobs:
           fi
 
       - name: Upload as artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: xhs-original-images
