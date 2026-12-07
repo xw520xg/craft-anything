@@ -17,3 +17,6 @@ corpus/
 *.key
 .claude/settings.local.json
 __pycache__
+
+# 4K deliverables stay out of the repo (see wallpapers/ precedent); they live on Drive.
+douyin/replica-*/render/
