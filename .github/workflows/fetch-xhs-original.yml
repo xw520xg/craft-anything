@@ -15,7 +15,6 @@ on:
   push:
     paths:
       - 'xhs-trigger.json'
-      - '.github/workflows/fetch-xhs-original.yml'
   workflow_dispatch:
     inputs:
       share_url:
