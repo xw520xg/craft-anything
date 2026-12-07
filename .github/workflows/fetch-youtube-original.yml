@@ -1,0 +1,115 @@
+name: Fetch YouTube Video Original
+
+# Fetches the ORIGINAL video of a YouTube link on a GitHub Actions runner,
+# whose egress reaches youtube.com without restriction, then cuts evenly
+# spaced key frames with ffmpeg. The video, the frames and a diagnostic
+# manifest are committed back to the triggering branch.
+#
+# Trigger: push touching youtube-trigger.json, or workflow_dispatch.
+
+on:
+  push:
+    paths:
+      - 'youtube-trigger.json'
+  workflow_dispatch:
+    inputs:
+      video_url:
+        description: 'YouTube watch URL'
+        required: true
+        default: 'https://m.youtube.com/watch?v=9OHzW1ZPZnM'
+      out_dir:
+        description: 'Output directory for the video and frames'
+        required: false
+        default: 'youtube/replica-9OHzW1ZPZnM-第二队/originals'
+      frames:
+        description: 'How many key frames to cut'
+        required: false
+        default: '10'
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: fetch-youtube-original
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install yt-dlp + ffmpeg
+        run: |
+          set -euo pipefail
+          python -m pip install --quiet --upgrade yt-dlp
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          yt-dlp --version
+          ffmpeg -version | head -1
+
+      - name: Resolve inputs
+        id: in
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "video_url=${{ inputs.video_url }}" >> "$GITHUB_OUTPUT"
+            echo "out_dir=${{ inputs.out_dir }}" >> "$GITHUB_OUTPUT"
+            echo "frames=${{ inputs.frames }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "video_url=$(jq -r .video_url youtube-trigger.json)" >> "$GITHUB_OUTPUT"
+            echo "out_dir=$(jq -r '.out_dir // "youtube/originals"' youtube-trigger.json)" >> "$GITHUB_OUTPUT"
+            echo "frames=$(jq -r '.frames // 10' youtube-trigger.json)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Fetch video and key frames
+        id: fetch
+        continue-on-error: true
+        run: |
+          set -uo pipefail
+          python3 scripts/fetch_youtube_original.py \
+            "${{ steps.in.outputs.video_url }}" \
+            "${{ steps.in.outputs.out_dir }}" \
+            "${{ steps.in.outputs.frames }}"
+          code=$?
+          echo "exit=$code" >> "$GITHUB_OUTPUT"
+          echo "count=$(python3 -c "import json,os; p='${{ steps.in.outputs.out_dir }}/manifest.json'; print(json.load(open(p))['frame_count'] if os.path.exists(p) else 0)")" >> "$GITHUB_OUTPUT"
+
+      - name: Commit results (always, incl. diagnostic manifest)
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config core.quotePath false
+          git add -A "${{ steps.in.outputs.out_dir }}"
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+          else
+            git commit -m "chore: fetch YouTube original (frames=${{ steps.fetch.outputs.count }} exit=${{ steps.fetch.outputs.exit }})"
+            for i in 1 2 3; do
+              git push origin "HEAD:${GITHUB_REF_NAME}" && break
+              git fetch origin "${GITHUB_REF_NAME}"
+              git rebase "origin/${GITHUB_REF_NAME}" || { git rebase --abort; exit 1; }
+            done
+          fi
+
+      - name: Upload video as artifact (always)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: youtube-original
+          path: ${{ steps.in.outputs.out_dir }}/
+          if-no-files-found: warn
+          retention-days: 30
