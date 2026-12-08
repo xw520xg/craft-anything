@@ -16,3 +16,9 @@ corpus/
 *.pfx
 *.key
 .claude/settings.local.json
+
+# Wallpaper replication: large generated binaries stay on Drive only
+/images/
+/outputs/
+/work/
+/xhs_original_01.jpg

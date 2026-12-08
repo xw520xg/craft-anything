@@ -1,0 +1,32 @@
+{
+  "schema_version": 2,
+  "method": "public note page + public CDN (craft-anything branch method)",
+  "relay": "GitHub Actions workflow fetch-xhs-original.yml on branch arena/4b07051a-craft-anything",
+  "share_url": "https://xhslink.cn/o/7hLYoxAtSwI",
+  "note_id": "6b0194c9000000002b033b06",
+  "title": "𝐒𝐡𝐚𝐫𝐞·聊天背景图ʕ̯•͡ˑ͓•̯᷅ʔ",
+  "author": "什么点心.",
+  "page_url": "https://www.rednote.com/discovery/item/6b0194c9000000002b033b06?xsec_token=CB-Kz_XOgonBgEw4_Et05lhLaLN8YsHKCsYJOwUXzxMvI=&xsec_source=",
+  "scope": "first image only (post has 9 images; others intentionally not fetched)",
+  "used_layer": "L2-state:/noteData/data/noteData/imageList",
+  "source_caveat": "Public note CDN file; not independently verified as author master file.",
+  "images": [
+    {
+      "index": 1,
+      "status": "ok",
+      "file": "原片_01_1080x2340.jpg",
+      "width": 1080,
+      "height": 2340,
+      "bytes": 372661,
+      "format": "JPEG",
+      "sha256": "e9d207e6ee9a572f38b4b87c06a0134f9894574a788d9bd575b248a8baedb4d3",
+      "source_url": "http://sns-web-i10.rednotecdn.com/202612081747/ae31ba4e9753b188a25612c570bec5f8/1040g2sg327r7jktt6q705nnsgjjg80li8cff7e8!rnh5jpg",
+      "declared_wh": [
+        1080,
+        2340
+      ]
+    }
+  ],
+  "downloaded": 1,
+  "expected": 1
+}

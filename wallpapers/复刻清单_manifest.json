@@ -1,0 +1,188 @@
+{
+  "schema_version": 2,
+  "canvas": [
+    1728,
+    3840
+  ],
+  "preview": [
+    4096,
+    2160
+  ],
+  "style": "monochrome grayscale ink-wash line art; black-haired anime girl + white flowers; high-key white negative space for chat bubbles (same style as post image 1)",
+  "original_ref": "原片_01_1080x2340.jpg",
+  "images": [
+    {
+      "index": 1,
+      "kind": "replica",
+      "title": "01_花间垂眸",
+      "source": "images/复刻_01.png",
+      "source_wh": [
+        864,
+        1821
+      ],
+      "output": "复刻_01_花间垂眸_1728x3840.png",
+      "output_wh": [
+        1728,
+        3840
+      ],
+      "bytes": 4071557,
+      "md5": "af5928fe720f308d897d2cb408440793"
+    },
+    {
+      "index": 2,
+      "kind": "replica",
+      "title": "02_膝上独坐",
+      "source": "images/复刻_02.png",
+      "source_wh": [
+        864,
+        1821
+      ],
+      "output": "复刻_02_膝上独坐_1728x3840.png",
+      "output_wh": [
+        1728,
+        3840
+      ],
+      "bytes": 3342537,
+      "md5": "2d3bb5e4cc3f0a2b9f83b532c61a3939"
+    },
+    {
+      "index": 3,
+      "kind": "replica",
+      "title": "03_侧颜花枝",
+      "source": "images/复刻_03.png",
+      "source_wh": [
+        864,
+        1821
+      ],
+      "output": "复刻_03_侧颜花枝_1728x3840.png",
+      "output_wh": [
+        1728,
+        3840
+      ],
+      "bytes": 3610981,
+      "md5": "a641a85c0f5add3888b14603c5c7086e"
+    },
+    {
+      "index": 4,
+      "kind": "replica",
+      "title": "04_花后窥目",
+      "source": "images/复刻_04.png",
+      "source_wh": [
+        864,
+        1821
+      ],
+      "output": "复刻_04_花后窥目_1728x3840.png",
+      "output_wh": [
+        1728,
+        3840
+      ],
+      "bytes": 2408809,
+      "md5": "990d6b63ec7514778fdfd4b1acb75d62"
+    },
+    {
+      "index": 5,
+      "kind": "replica",
+      "title": "05_背影长发",
+      "source": "images/复刻_05.png",
+      "source_wh": [
+        864,
+        1821
+      ],
+      "output": "复刻_05_背影长发_1728x3840.png",
+      "output_wh": [
+        1728,
+        3840
+      ],
+      "bytes": 4029153,
+      "md5": "58f590d9afcd7ee431341754872a3738"
+    },
+    {
+      "index": 6,
+      "kind": "replica",
+      "title": "06_持花低首",
+      "source": "images/复刻_06.png",
+      "source_wh": [
+        864,
+        1821
+      ],
+      "output": "复刻_06_持花低首_1728x3840.png",
+      "output_wh": [
+        1728,
+        3840
+      ],
+      "bytes": 3612655,
+      "md5": "6789efd1d0aa28b3eed6ee0b559a6ffd"
+    },
+    {
+      "index": 7,
+      "kind": "replica",
+      "title": "07_落瓣闭目",
+      "source": "images/复刻_07.png",
+      "source_wh": [
+        864,
+        1821
+      ],
+      "output": "复刻_07_落瓣闭目_1728x3840.png",
+      "output_wh": [
+        1728,
+        3840
+      ],
+      "bytes": 3124399,
+      "md5": "5cb4b4ac517b8106d7ba38dbeb799c30"
+    },
+    {
+      "index": 8,
+      "kind": "replica",
+      "title": "08_回眸辫影",
+      "source": "images/复刻_08.png",
+      "source_wh": [
+        864,
+        1821
+      ],
+      "output": "复刻_08_回眸辫影_1728x3840.png",
+      "output_wh": [
+        1728,
+        3840
+      ],
+      "bytes": 3877973,
+      "md5": "6ec921853abc9c6c47244db6cbd1a126"
+    },
+    {
+      "index": 9,
+      "kind": "replica",
+      "title": "09_花眠仰景",
+      "source": "images/复刻_09.png",
+      "source_wh": [
+        864,
+        1821
+      ],
+      "output": "复刻_09_花眠仰景_1728x3840.png",
+      "output_wh": [
+        1728,
+        3840
+      ],
+      "bytes": 3160304,
+      "md5": "89de79188d2518130b0a89ad8e25ae5b"
+    },
+    {
+      "index": 10,
+      "kind": "replica",
+      "title": "10_倚边浅憩",
+      "source": "images/复刻_10.png",
+      "source_wh": [
+        864,
+        1821
+      ],
+      "output": "复刻_10_倚边浅憩_1728x3840.png",
+      "output_wh": [
+        1728,
+        3840
+      ],
+      "bytes": 3035454,
+      "md5": "242f93a7eec3bb2395df9317c0e578ab"
+    }
+  ],
+  "preview_file": "总预览图_4096x2160.png",
+  "preview_bytes": 4304460,
+  "preview_md5": "d97b78540cd9c014e6ecc303c8f67fc7"
+}
