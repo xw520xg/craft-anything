@@ -1,0 +1,101 @@
+name: Fetch XHS Original Images
+
+# Fetches ONLY THE FIRST IMAGE of a Xiaohongshu (小红书 / RED) note from a
+# share link, using a GitHub Actions runner (unrestricted internet — can
+# reach xhslink.cn / xiaohongshu.com / rednote.com / xhscdn.com), following
+# the verified "public note page + public CDN" craft-anything branch method.
+# The fetched original AND a diagnostic manifest are committed back to the
+# running branch under xhs-original-images/ and uploaded as an artifact.
+#
+# Trigger: push that touches xhs-trigger.json (the share URL lives in that
+# file). A push trigger runs the workflow FROM the branch it was pushed to,
+# so the workflow file does NOT need to be on the default branch.
+
+on:
+  push:
+    paths:
+      - 'xhs-trigger.json'
+  workflow_dispatch:
+    inputs:
+      share_url:
+        description: "XHS share link (xhslink.cn short link or full note URL)"
+        required: true
+        default: "https://xhslink.cn/o/7hLYoxAtSwI"
+      out_dir:
+        description: "Output directory for the original"
+        required: false
+        default: "xhs-original-images"
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: fetch-xhs-original
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Pillow + Playwright (browser fallback)
+        run: |
+          set -euo pipefail
+          python -m pip install --quiet pillow playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Resolve inputs
+        id: in
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "share_url=${{ inputs.share_url }}" >> "$GITHUB_OUTPUT"
+            echo "out_dir=${{ inputs.out_dir }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "share_url=$(jq -r .share_url xhs-trigger.json)" >> "$GITHUB_OUTPUT"
+            echo "out_dir=$(jq -r '.out_dir // "xhs-original-images"' xhs-trigger.json)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Fetch first original image
+        id: fetch
+        continue-on-error: true
+        run: |
+          set -uo pipefail
+          python3 scripts/fetch_xhs_first_image.py "${{ steps.in.outputs.share_url }}" "${{ steps.in.outputs.out_dir }}"
+          code=$?
+          echo "exit=$code" >> "$GITHUB_OUTPUT"
+          echo "count=$(python3 -c "import json,os; p='${{ steps.in.outputs.out_dir }}/manifest.json'; print(len(json.load(open(p))['images']) if os.path.exists(p) else 0)")" >> "$GITHUB_OUTPUT"
+
+      - name: Commit results (always, incl. diagnostic manifest)
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A "${{ steps.in.outputs.out_dir }}"
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+          else
+            git commit -m "chore: fetch XHS first original (count=${{ steps.fetch.outputs.count }} exit=${{ steps.fetch.outputs.exit }})"
+            git push
+          fi
+
+      - name: Upload as artifact (always)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xhs-original-images
+          path: ${{ steps.in.outputs.out_dir }}/
+          if-no-files-found: warn
+          retention-days: 30
