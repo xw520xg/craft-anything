@@ -1,0 +1,66 @@
+{
+  "share_url": "https://xhslink.cn/o/7hLYoxAtSwI",
+  "method": "public note page + public CDN (craft-anything branch method)",
+  "scope": "first image only (post has 9 discovered)",
+  "chain": [
+    "https://xhslink.cn/o/7hLYoxAtSwI",
+    "https://www.xiaohongshu.com/discovery/item/6b0194c9000000002b033b06?app_platform=ios&app_version=9.55&share_from_user_hidden=true&xsec_source=app_share&type=normal&xsec_token=CB-Kz_XOgonBgEw4_Et05lhLaLN8YsHKCsYJOwUXzxMvI=&author_share=1&xhsshare=CopyLink&shareRedId=ODc1MzpJOTw2NzUyOTgwNjY1OTk3SjxK&apptime=1796658523&share_id=794b83cfcbf54909990d8c66a46daf96&track_code=7hLYoxAtSwI [via 302 loc]",
+    "https://www.rednote.com/discovery/item/6b0194c9000000002b033b06?app_platform=ios&app_version=9.55&share_from_user_hidden=true&xsec_source=app_share&type=normal&xsec_token=CB-Kz_XOgonBgEw4_Et05lhLaLN8YsHKCsYJOwUXzxMvI=&author_share=1&xhsshare=CopyLink&shareRedId=ODc1MzpJOTw2NzUyOTgwNjY1OTk3SjxK&apptime=1796658523&share_id=794b83cfcbf54909990d8c66a46daf96&track_code=7hLYoxAtSwI [via 302 loc]",
+    "https://www.rednote.com/login?redirectPath=http%3A%2F%2Fwww.rednote.com%2Fdiscovery%2Fitem%2F6b0194c9000000002b033b06%3Fapp_platform%3Dios%26app_version%3D9.55%26share_from_user_hidden%3Dtrue%26xsec_source%3Dapp_share%26type%3Dnormal%26xsec_token%3DCB-Kz_XOgonBgEw4_Et05lhLaLN8YsHKCsYJOwUXzxMvI%3D%26author_share%3D1%26xhsshare%3DCopyLink%26shareRedId%3DODc1MzpJOTw2NzUyOTgwNjY1OTk3SjxK%26apptime%3D1796658523%26share_id%3D794b83cfcbf54909990d8c66a46daf96%26track_code%3D7hLYoxAtSwI%26exSource%3Dnull [via 302 loc]"
+  ],
+  "note_id": "6b0194c9000000002b033b06",
+  "xsec_token": "CB-Kz_XOgonBgEw4_Et05lhLaLN8YsHKCsYJOwUXzxMvI=",
+  "xsec_source": "app_share",
+  "title": "",
+  "used_layer": "L2-state:/noteData/data/noteData/imageList",
+  "first_url": "http://sns-web-i10.rednotecdn.com/202612081747/ae31ba4e9753b188a25612c570bec5f8/1040g2sg327r7jktt6q705nnsgjjg80li8cff7e8!rnh5jpg",
+  "all_urls": [
+    "http://sns-web-i10.rednotecdn.com/202612081747/ae31ba4e9753b188a25612c570bec5f8/1040g2sg327r7jktt6q705nnsgjjg80li8cff7e8!rnh5jpg",
+    "http://sns-web-i10.rednotecdn.com/202612081747/b3d5ce6ea91d79eb50134a0b3057da8c/1040g2sg327r7jktt6q7g5nnsgjjg80li44pe160!rnh5jpg",
+    "http://sns-web-i10.rednotecdn.com/202612081747/b0ae6825444612cd4d9ce2b4dbbc14d3/1040g2sg327r7jktt6q805nnsgjjg80lijqcu0gg!rnh5jpg",
+    "http://sns-web-i10.rednotecdn.com/202612081747/13fba3cedf5712ec002adfba4b111062/1040g2sg327r7jktt6q8g5nnsgjjg80ligf0uf70!rnh5jpg",
+    "http://sns-web-i10.rednotecdn.com/202612081747/c390809a59e3749f3e6a1ca22f43f286/1040g2sg327r7jktt6q905nnsgjjg80lifea9eno!rnh5jpg",
+    "http://sns-web-i10.rednotecdn.com/202612081747/60ece03a47e0239e5cfc07ad15487ce1/1040g2sg327r7jktt6q9g5nnsgjjg80liith734o!rnh5jpg",
+    "http://sns-web-i10.rednotecdn.com/202612081747/26830ec2b873cc7aa64b12b4dfa33c55/1040g2sg327r7jktt6qa05nnsgjjg80li048k1cg!rnh5jpg",
+    "http://sns-web-i10.rednotecdn.com/202612081747/8291de9e1819a437035c2a541367c819/1040g2sg327r7jktt6qag5nnsgjjg80liislci90!rnh5jpg",
+    "http://sns-web-i10.rednotecdn.com/202612081747/760dafa376f1b00c36a428b222a14819/1040g2sg327r7jktt6qb05nnsgjjg80lidi069l0!rnh5jpg"
+  ],
+  "images": [
+    {
+      "index": 1,
+      "file": "原片_01_1080x2340.jpg",
+      "bytes": 372661,
+      "http": 200,
+      "format": "JPEG",
+      "width": 1080,
+      "height": 2340,
+      "source_url": "http://sns-web-i10.rednotecdn.com/202612081747/ae31ba4e9753b188a25612c570bec5f8/1040g2sg327r7jktt6q705nnsgjjg80li8cff7e8!rnh5jpg",
+      "discovered_first_url": "http://sns-web-i10.rednotecdn.com/202612081747/ae31ba4e9753b188a25612c570bec5f8/1040g2sg327r7jktt6q705nnsgjjg80li8cff7e8!rnh5jpg"
+    }
+  ],
+  "exit_code": 0,
+  "fetch_attempts": [
+    {
+      "url": "https://www.rednote.com/discovery/item/6b0194c9000000002b033b06?xsec_source=app_share&xsec_token=CB-Kz_XOgonBgEw4_Et05lhLaLN8YsHKCsYJOwUXzxMvI%3D",
+      "ua": "chrome",
+      "code": 302,
+      "bytes": 250,
+      "redirect": "https://www.rednote.com/login?redirectPath=http%3A%2F%2Fwww.rednote.com%2Fdiscovery%2Fitem%2F6b0194c9000000002b033b06%3Fxsec_source%3Dapp_share%26xsec_token%3DC",
+      "has_state": false,
+      "has_note": false,
+      "head": "<a href=\"https://www.rednote.com/login?redirectPath=http%3A%2F%2Fwww.rednote.com%2Fdiscovery%2Fitem%2F6b0194c9000000002b033b06%3Fxsec_source%3Dapp_share%26xsec_token%3DCB-Kz_XOgonBgEw4_Et05lhLaLN8YsHKCsYJOwUXzxMvI%253D%26exSource%3Dnull\">Found</a>.\n\n"
+    },
+    {
+      "url": "https://www.rednote.com/discovery/item/6b0194c9000000002b033b06?xsec_source=app_share&xsec_token=CB-Kz_XOgonBgEw4_Et05lhLaLN8YsHKCsYJOwUXzxMvI%3D",
+      "ua": "chrome-mobile",
+      "code": 200,
+      "bytes": 167020,
+      "redirect": "",
+      "has_state": true,
+      "has_note": true,
+      "head": "<!doctype html><html lang=\"en\"><head><script defer=\"defer\" src=\"https://fe-platform-s10.rednotecdn.com/formula-static/ranchi/public/resource/i18n/zh_cn.efc82a98.js\" crossorigin=\"anonymous\"></script><script defer=\"defer\" src=\"https://fe-platform-s10.rednotecdn.com/formula-static/ranchi/public/resource/svg/sprite.7a93f75f7634e4cb.js\" crossorigin=\"anonymous\" data-ranchi-svg-loader></script><script formula-runtime >!function(){\"use strict\";function e(e){for(var r=1;r<arguments.length;r++){var t=null!=arguments[r]?arguments[r]:{},n=Object.keys(t);\"function\"==typeof Object.getOwnPropertySymbols&&(n="
+    }
+  ],
+  "playwright_diag": {},
+  "note": ""
+}
