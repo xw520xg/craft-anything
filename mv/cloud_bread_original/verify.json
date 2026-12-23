@@ -1,0 +1,174 @@
+{
+ "streams": [
+  "Duration: 00:01:15.00, start: 0.000000, bitrate: 9016 kb/s",
+  "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1920x1080, 8746 kb/s, 30 fps, 30 tbr, 15360 tbn (default)",
+  "Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 261 kb/s (default)"
+ ],
+ "decode_errors": "",
+ "video": {
+  "frames": 2250,
+  "black_frames": 0,
+  "frozen_frames": 1,
+  "max_frame_diff": 26.33,
+  "max_diff_at": 37.17,
+  "big_jumps_at": [
+   36.77,
+   36.8,
+   36.83,
+   36.87,
+   36.9,
+   36.93,
+   36.97,
+   37.0,
+   37.03,
+   37.07,
+   37.1,
+   37.13,
+   37.17,
+   37.2,
+   37.23,
+   37.27,
+   37.3
+  ]
+ },
+ "audio": {
+  "seconds": 75.0,
+  "rms_db": -18.9,
+  "peak": 0.864,
+  "silent_100ms_windows_before_fade": 0,
+  "rms_by_5s": [
+   -18.4,
+   -19.4,
+   -19.0,
+   -18.0,
+   -20.0,
+   -18.7,
+   -19.4,
+   -20.8,
+   -17.6,
+   -19.6,
+   -18.3,
+   -18.7,
+   -18.4,
+   -18.0,
+   -20.4
+  ],
+  "tail_100ms_db": -148.2,
+  "integrated_LUFS": [
+   "-15.7"
+  ],
+  "true_peak": [
+   "-1.3"
+  ]
+ },
+ "lines": [
+  {
+   "id": "s1a",
+   "who": "小满",
+   "start": 1.2,
+   "end": 3.572,
+   "text": "云朵真的能烤成面包吗？",
+   "rms_db": -17.8,
+   "heard_in_final_mix": "云朵真的能烤成麵包嗎"
+  },
+  {
+   "id": "s1b",
+   "who": "阿澈",
+   "start": 4.4,
+   "end": 6.501,
+   "text": "能啊，你笑一下它就熟了。",
+   "rms_db": -18.5,
+   "heard_in_final_mix": "能啊,你笑一下,他就熟了。"
+  },
+  {
+   "id": "s2a",
+   "who": "小满",
+   "start": 14.4,
+   "end": 16.999,
+   "text": "雨已经停了，怎么还打着伞？",
+   "rms_db": -18.0,
+   "heard_in_final_mix": "雨已经停了,怎么还打这伞?"
+  },
+  {
+   "id": "s2b",
+   "who": "阿澈",
+   "start": 17.8,
+   "end": 20.454,
+   "text": "因为打着伞，你才会靠近一点。",
+   "rms_db": -18.3,
+   "heard_in_final_mix": "因為打遮傘你才會靠近一點"
+  },
+  {
+   "id": "s3a",
+   "who": "小满",
+   "start": 26.6,
+   "end": 28.832,
+   "text": "到站了，要叫醒我哦。",
+   "rms_db": -18.2,
+   "heard_in_final_mix": "到站了,要叫醒我哦。"
+  },
+  {
+   "id": "s3b",
+   "who": "阿澈",
+   "start": 31.5,
+   "end": 34.14,
+   "text": "不急，我想让这条路再长一点。",
+   "rms_db": -18.6,
+   "heard_in_final_mix": "不急,我想让这条路再长一点。"
+  },
+  {
+   "id": "s4a",
+   "who": "小满",
+   "start": 40.2,
+   "end": 43.012,
+   "text": "你看，萤火虫找到回家的路了。",
+   "rms_db": -17.9,
+   "heard_in_final_mix": "你看,螢火蟲找到回家的路了"
+  },
+  {
+   "id": "s4b",
+   "who": "阿澈",
+   "start": 43.9,
+   "end": 46.475,
+   "text": "我也是，牵着你，就不会迷路。",
+   "rms_db": -18.6,
+   "heard_in_final_mix": "我也是牵著你,就不會迷路"
+  },
+  {
+   "id": "s5a",
+   "who": "阿澈",
+   "start": 53.3,
+   "end": 55.071,
+   "text": "捧好它，手就不冷了。",
+   "rms_db": -18.3,
+   "heard_in_final_mix": "你捧好他手就不冷烂"
+  },
+  {
+   "id": "s5b",
+   "who": "小满",
+   "start": 56.4,
+   "end": 58.972,
+   "text": "明明是你的手，比可可还暖。",
+   "rms_db": -18.0,
+   "heard_in_final_mix": "已明明是你的手比可可還暖"
+  },
+  {
+   "id": "s6a",
+   "who": "小满",
+   "start": 62.2,
+   "end": 64.125,
+   "text": "最后一口云朵，给你。",
+   "rms_db": -18.0,
+   "heard_in_final_mix": "最後一口雲朵給你"
+  },
+  {
+   "id": "s6b",
+   "who": "阿澈",
+   "start": 66.0,
+   "end": 69.337,
+   "text": "那往后的每个清晨，我们都一起烤云朵。",
+   "rms_db": -18.2,
+   "heard_in_final_mix": "那往後的每個清晨,我們都一起考雲朵。"
+  }
+ ]
+}

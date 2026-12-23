@@ -1,0 +1,11 @@
+import { createCanvas, W, H, lin } from './engine.mjs'; import { person, cat } from './characters.mjs'; import fs from 'fs';
+const c = createCanvas(W, H), x = c.getContext('2d'); x.fillStyle = '#dcebe6'; x.fillRect(0, 0, W, H);
+const P = (o, ov) => person(x, { s: 1.25, y: 800, t: 1, ...o }, ov);
+P({ who: 'man', x: 230, turn: .6, eye: { open: 1, gx: .4 }, mouth: { smile: .8 } });
+P({ who: 'che', x: 560, turn: -.6, eye: { open: 1, gx: -.4 }, mouth: { smile: .9 } });
+P({ who: 'man', x: 900, turn: 0, tilt: .1, eye: { open: 1, happy: 1 }, mouth: { open: .7 }, blush: 1, walk: .6, flour: 1 });
+P({ who: 'che', x: 1230, turn: .5, walk: 2.4, mouth: { open: .6, smile: .9 }, hands: { R: [1330, 420] } });
+P({ who: 'man', x: 1560, pose: 'sit', turn: -.4, eye: { open: 0 }, mouth: { smile: .5 }, muffs: 1, snow: 1 });
+cat(x, { x: 1780, y: 800, s: 1.3, dir: -1, pose: 'sit', t: 1 }); cat(x, { x: 1740, y: 1020, s: 1.3, dir: 1, pose: 'run', ph: 1, t: 1 });
+P({ who: 'che', x: 1050, y: 1040, s: .6, pose: 'sit', eye: { wide: 2 }, mouth: { o: 1 }, brow: 1 });
+fs.writeFileSync(process.argv[2], c.toBuffer('image/png'));
